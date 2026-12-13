@@ -126,3 +126,10 @@ The initial browser attempt found a stale preview listener on port 3000
 that returned empty responses. It did not run application assertions.
 A separate preview on port 3001 served verified source bytes for the rerun.
 No rule test was weakened to work around that environment stop.
+
+### Optional-capture build published
+
+The merged optional-capture build is now verified live: 70,648 bytes,
+matching the tested source exactly. Both games publish from main at /.
+[Readback and scope](static-publication-20261213/README.md) retain the new
+publication separately from the earlier successful build and later empty response.
