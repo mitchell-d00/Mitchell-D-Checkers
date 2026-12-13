@@ -99,6 +99,7 @@ node --test tests/*.cjs
 ```
 
 Editable source is in `src/`; root `index.html` is the generated release.
+The `.nojekyll` marker tells GitHub Pages to serve this static build directly.
 [Validation and browser checks](validation/README.md) retain first outputs and
 actual scope. Chromium viewport checks do not establish physical iPad, Safari,
 accessibility certification or competitive engine strength.
