@@ -1,0 +1,13 @@
+{
+  "format": "mitchell-checkers-v1",
+  "variant": "checkers",
+  "moves": [
+    {
+      "from": 40,
+      "to": 33
+    }
+  ],
+  "mode": "hot",
+  "cpuSeat": "2",
+  "forcedJumps": true
+}

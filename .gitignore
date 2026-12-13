@@ -2,3 +2,4 @@
 __pycache__/
 validation/ci-browser/
 validation/ci-touch/
+validation/ci-capture-rule/

@@ -1,0 +1,11 @@
+✔ tests/chinese.cjs (191.717959ms)
+✔ tests/comfort.cjs (87.421065ms)
+✔ tests/rules.cjs (14273.049882ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14292.889711

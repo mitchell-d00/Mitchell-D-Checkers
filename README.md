@@ -10,7 +10,7 @@ Three games at one offline-capable table: **Checkers**, **Tic-tac-toe**, and
 
 | Game | What you play |
 | --- | --- |
-| Checkers | American 8×8 rules, twelve men each, compulsory captures, multiple jumps and crowned kings. |
+| Checkers | American 8×8 rules, twelve men each, compulsory captures by default, optional-capture house mode, multiple jumps and crowned kings. |
 | Tic-tac-toe | A separate 3×3 game. Quick plays random legal moves; Club and Challenge search the full tree. |
 | Chinese checkers | A full 121-hole star, two players with ten marbles each, steps and multi-hop routes into the opposite triangle. |
 
@@ -21,6 +21,7 @@ calls or server inference.
 
 - Framed boards, shaped pieces, clear turns, legal destinations, hints and records.
 - Full-turn undo, including cancellation of computer work.
+- Forced jumps on/off for new checkers games; each save retains its own rule.
 - **Ten board palettes and seven piece palettes from Mitchell D Chess**, custom
   colour pickers and contrasting piece outlines.
 - Board flip, coordinates, last-move highlighting, light/dark/device appearance,
@@ -46,9 +47,14 @@ with bounded zoom also informed by [Lords and Domains](https://github.com/mitche
 
 ## Rules at this table
 
-**Checkers:** Red starts. Men move and capture diagonally forward; kings go
-both ways. Captures are compulsory: choose any available capture, then finish
-its chain with that piece. Crowning ends the turn. No legal move means a loss.
+**Checkers:** Red starts. Men move one square diagonally forward and capture forward. Kings move one
+square diagonally forward or backward and can also capture in either direction.
+A jump goes over an adjacent opponent and lands in the empty square beyond.
+
+**Forced jumps** starts on: take a capture when one is available. Turn it off
+under **Your table**, then press **New game**, for the optional-capture house
+rule: you may choose an ordinary legal move instead. In either setting, once
+you start a multiple jump, finish its chain with that same piece. Crowning ends the turn. No legal move means a loss.
 Club draw rules automatically draw on threefold repetition or forty moves each
 without a capture or a man move.
 
@@ -75,8 +81,9 @@ game code and worker source are embedded; `logo.svg` is only the icon. The
 hosted first load needs internet; gameplay after loading needs no network.
 Some managed browsers block local files or workers.
 
-**New game** applies the chosen mode and seat. The library holds local copies;
-export keeps a portable file. Import checks every move before replacing anything.
+**New game** applies the chosen mode, seat and forced-jumps rule. The library holds local copies;
+export keeps a portable file. Import checks every move against its saved rule before replacing anything.
+Older saves without a rule retain compulsory captures.
 Browser storage is device/origin-local and can be cleared. Move records are
 bounded to 1,000 checkers steps or 2,000 Chinese-checkers moves; the UI stops
 recording at the limit rather than silently discarding a save.
