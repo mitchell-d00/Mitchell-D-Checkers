@@ -47,3 +47,26 @@ screenshots. Correctness checks, browser runs, hosted CI and live byte readback
 are separate observations. Nothing here is a rating or a comparative benchmark.
 
 Final source qualification repeated the expanded suite with the same 136/136 assertions. Exact source hashes and full commit are in `source-freeze.json`.
+
+## Touch and grab follow-up
+
+Interaction work followed Mitchell's direction to use Lords and Domains and
+Puzzle Parlour as references. The complete referenced sources, pins and
+applicable patterns are described in `interaction-references.json`.
+
+At source `31c68ea13a6244870cf318ceee0c3a42c4741481`, the first touch runner passed
+5 checks and stopped on the sixth, a cancellation check. The separate diagnostic
+trace shows the preceding reset tap had no click event, so the fixture still
+contained one move. Cancellation itself left that move count and board unchanged
+and removed the ghost marble. This was an invalid test-baseline assumption,
+not an established application cancellation defect. Both initial outputs remain.
+
+The corrected runner compares the board and move count immediately before and
+after cancellation. It passed 14/14 touch checks, including grab/drop, cancelled
+drag, two-finger zoom, point anchoring, one-finger panning, no accidental move and
+normal taps afterward. The full browser suite separately repeated 136/136.
+These are Chromium touch-emulation observations, not actual iPad hardware tests.
+
+Pointer-event-capable browsers receive board-specific pinch/pan/grab handling.
+Without that API, native panning and the zoom buttons remain available. All
+application code and gesture handling stay embedded in the single HTML release.

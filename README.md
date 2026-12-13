@@ -28,7 +28,8 @@ calls or server inference.
 - Three local computer settings: Quick, Club and Challenge. Search uses a worker
   when supported; otherwise Quick is used and reported.
 - Autosave, twenty named saves, JSON export and legally replayed imports.
-- Chinese-checkers zoom up to 300%, inside a panning frame.
+- Chinese-checkers pinch zoom up to 300%, finger panning, and marble grab/drop.
+  Tap-to-select and zoom buttons remain available.
 - Keyboard arrows explore; Enter/Space selects or plays.
 
 Palette values and outline contrast follow
@@ -38,6 +39,10 @@ under MIT. Also explore
 [Vegas Baby](https://mitchell-d00.github.io/Vegas-Baby/),
 [Puzzle Parlour](https://mitchell-d00.github.io/Puzzle-Parlour/), and
 [Nabu](https://nabu-observation-index.games-inc-5395.chatgpt.site/).
+
+Touch tracking adapts the pointer-map, drag threshold and anchored pinch pattern
+from [Puzzle Parlour](https://github.com/mitchell-d00/Puzzle-Parlour/blob/490ba918aa703a2a4c3ffe3c0ec4f1a139ba46b0/index.html),
+with bounded zoom also informed by [Lords and Domains](https://github.com/mitchell-d00/Lords-and-Domains/blob/345eb43616874726967c64d2b999594497bb4fec/index.html).
 
 ## Rules at this table
 
@@ -54,7 +59,8 @@ continuation as either side. This claim applies specifically to that policy.
 **Chinese checkers:** Red starts below the star. Select a marble to see legal
 endpoints. Take one adjacent step, or choose an endpoint reached by a legal
 chain of hops over either side's marbles into empty holes. Nothing is captured.
-The app executes the route automatically. All six points are usable; this
+The app executes the route automatically. Dragging a marble onto a legal endpoint
+works too; cancelled drags, pinches and pans do not play a move. All six points are usable; this
 variant has no extra camp restrictions. Fill the opposite ten-hole triangle
 with your marbles to win. This mode currently supports two players.
 
