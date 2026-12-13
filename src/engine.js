@@ -2,7 +2,7 @@ const MitchellCheckers = (()=>{
  const side=v=>v>2?v-2:v;
  const inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
  const key=s=>s.board.join('')+':'+s.current;
- function initial(){const board=Array(64).fill(0);for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2&&r!==3&&r!==4)board[r*8+c]=r<3?2:1;const s={board,current:1,forced:null,quiet:0,over:false,winner:null,drawReason:null,positions:[]};s.positions=[key(s)];return s;}
+ function initial({forcedJumps=true}={}){if(typeof forcedJumps!=='boolean')throw Error('Invalid forced-jumps rule');const board=Array(64).fill(0);for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2&&r!==3&&r!==4)board[r*8+c]=r<3?2:1;const s={board,forcedJumps,current:1,forced:null,quiet:0,over:false,winner:null,drawReason:null,positions:[]};s.positions=[key(s)];return s;}
  function steps(board,from,captures){
   const piece=board[from],p=side(piece);if(!p)return[];
   const r=Math.floor(from/8),c=from%8,directions=piece>2?[-1,1]:[p===1?-1:1],result=[];
@@ -18,7 +18,7 @@ const MitchellCheckers = (()=>{
   if(s.forced!==null)return steps(s.board,s.forced,true);
   let captures=[],plain=[];
   for(let i=0;i<64;i++)if(side(s.board[i])===s.current){captures.push(...steps(s.board,i,true));plain.push(...steps(s.board,i,false));}
-  return captures.length?captures:plain;
+  return captures.length&&s.forcedJumps!==false?captures:[...captures,...plain];
  }
  function apply(s,requested){
   if(!requested||!Number.isInteger(requested.from)||!Number.isInteger(requested.to))throw Error('Invalid move');
@@ -36,7 +36,7 @@ const MitchellCheckers = (()=>{
   else if(next.positions.filter(k=>k===key(next)).length>=3){next.over=true;next.drawReason='The same position occurred three times';}
   return next;
  }
- function replay(moves){if(!Array.isArray(moves)||moves.length>1000)throw Error('Invalid move list');return moves.reduce((s,m)=>apply(s,m),initial());}
+ function replay(moves,options={}){if(!Array.isArray(moves)||moves.length>1000)throw Error('Invalid move list');return moves.reduce((s,m)=>apply(s,m),initial(options));}
  function evaluate(s,p){if(s.over)return s.winner===null?0:s.winner===p?100000:-100000;let score=0;for(let i=0;i<64;i++){const v=s.board[i];if(!v)continue;const who=side(v),r=Math.floor(i/8),c=i%8;score+=(who===p?1:-1)*((v>2?175:100)+(v<=2?(who===1?7-r:r)*5:0)+(c>1&&c<6&&r>1&&r<6?8:0));}return score;}
  function choose(s,level='club'){
   const options=legal(s);if(!options.length)return null;const p=s.current,max=level==='quick'?1:level==='strong'?6:4;

@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: the complete star has 121 unique holes and six ten-hole camps
+ok 1 - the complete star has 121 unique holes and six ten-hole camps
+  ---
+  duration_ms: 9.260243
+  type: 'test'
+  ...
+# Subtest: an isolated center marble can step in all six directions
+ok 2 - an isolated center marble can step in all six directions
+  ---
+  duration_ms: 0.921978
+  type: 'test'
+  ...
+# Subtest: hop chains can cross either side without capturing or switching marbles
+ok 3 - hop chains can cross either side without capturing or switching marbles
+  ---
+  duration_ms: 4.101165
+  type: 'test'
+  ...
+# Subtest: every returned hop route stays empty at landings and has an occupied midpoint
+ok 4 - every returned hop route stays empty at landings and has an occupied midpoint
+  ---
+  duration_ms: 53.043098
+  type: 'test'
+  ...
+# Subtest: arrival wins only after all ten destination holes belong to the mover
+ok 5 - arrival wins only after all ten destination holes belong to the mover
+  ---
+  duration_ms: 1.285666
+  type: 'test'
+  ...
+# Subtest: all three Chinese-checkers computer settings choose legal endpoints
+ok 6 - all three Chinese-checkers computer settings choose legal endpoints
+  ---
+  duration_ms: 43.944718
+  type: 'test'
+  ...
+# Subtest: saved Chinese-checkers games reject occupied, impossible and malformed moves
+ok 7 - saved Chinese-checkers games reject occupied, impossible and malformed moves
+  ---
+  duration_ms: 1.335791
+  type: 'test'
+  ...
+# Subtest: Chess palettes include its ten exact board pairs and seven piece sets
+ok 8 - Chess palettes include its ten exact board pairs and seven piece sets
+  ---
+  duration_ms: 2.670902
+  type: 'test'
+  ...
+# Subtest: every piece palette receives a high-contrast black or white outline
+ok 9 - every piece palette receives a high-contrast black or white outline
+  ---
+  duration_ms: 0.686012
+  type: 'test'
+  ...
+# Subtest: checkers begins with twelve pieces each and seven red moves
+ok 10 - checkers begins with twelve pieces each and seven red moves
+  ---
+  duration_ms: 2.57695
+  type: 'test'
+  ...
+# Subtest: a capture anywhere makes quiet moves illegal
+ok 11 - a capture anywhere makes quiet moves illegal
+  ---
+  duration_ms: 2.241204
+  type: 'test'
+  ...
+# Subtest: multiple capture locks the same piece until the turn completes
+ok 12 - multiple capture locks the same piece until the turn completes
+  ---
+  duration_ms: 0.619974
+  type: 'test'
+  ...
+# Subtest: crowning ends the turn rather than permitting an immediate backward jump
+ok 13 - crowning ends the turn rather than permitting an immediate backward jump
+  ---
+  duration_ms: 0.45777
+  type: 'test'
+  ...
+# Subtest: men cannot jump backward; kings can capture in both directions
+ok 14 - men cannot jump backward; kings can capture in both directions
+  ---
+  duration_ms: 0.438059
+  type: 'test'
+  ...
+# Subtest: capturing the last opponent and blocking all moves are wins
+ok 15 - capturing the last opponent and blocking all moves are wins
+  ---
+  duration_ms: 0.607075
+  type: 'test'
+  ...
+# Subtest: club draw rules detect eighty quiet plies and threefold positions
+ok 16 - club draw rules detect eighty quiet plies and threefold positions
+  ---
+  duration_ms: 1.213126
+  type: 'test'
+  ...
+# Subtest: saved moves reject impossible, malformed and overlong games
+ok 17 - saved moves reject impossible, malformed and overlong games
+  ---
+  duration_ms: 2.056456
+  type: 'test'
+  ...
+# Subtest: seeded complete checkers playouts keep captures compulsory and conserve material
+ok 18 - seeded complete checkers playouts keep captures compulsory and conserve material
+  ---
+  duration_ms: 15593.082837
+  type: 'test'
+  ...
+# Subtest: checkers computer levels always choose a legal move
+ok 19 - checkers computer levels always choose a legal move
+  ---
+  duration_ms: 79.209065
+  type: 'test'
+  ...
+# Subtest: tic-tac-toe has eight winning lines, honest draws and no postgame moves
+ok 20 - tic-tac-toe has eight winning lines, honest draws and no postgame moves
+  ---
+  duration_ms: 0.754202
+  type: 'test'
+  ...
+# Subtest: full-tree tic-tac-toe cannot lose as either side against any human continuation
+ok 21 - full-tree tic-tac-toe cannot lose as either side against any human continuation
+  ---
+  duration_ms: 711.20884
+  type: 'test'
+  ...
+# Subtest: kings of either colour can make ordinary moves in all four diagonals
+ok 22 - kings of either colour can make ordinary moves in all four diagonals
+  ---
+  duration_ms: 1.43173
+  type: 'test'
+  ...
+# Subtest: optional captures permit quiet moves while preserving capture chains
+ok 23 - optional captures permit quiet moves while preserving capture chains
+  ---
+  duration_ms: 0.746751
+  type: 'test'
+  ...
+# Subtest: saved rules default to compulsory capture and reject non-boolean options
+ok 24 - saved rules default to compulsory capture and reject non-boolean options
+  ---
+  duration_ms: 0.916926
+  type: 'test'
+  ...
+# Subtest: optional replay is distinct from compulsory replay and computer respects either rule
+ok 25 - optional replay is distinct from compulsory replay and computer respects either rule
+  ---
+  duration_ms: 378.439752
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16954.609542

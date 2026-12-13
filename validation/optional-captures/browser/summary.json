@@ -1,0 +1,38 @@
+{
+  "kind": "checkers",
+  "mode": "local-http-load-offline-gameplay",
+  "viewports": [
+    {
+      "width": 320,
+      "checks": [],
+      "errors": [],
+      "unexpected_network": [],
+      "exception": "Page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:3000/checkers/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:3000/checkers/index.html\", waiting until \"load\"\n"
+    },
+    {
+      "width": 390,
+      "checks": [],
+      "errors": [],
+      "unexpected_network": [],
+      "exception": "Page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:3000/checkers/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:3000/checkers/index.html\", waiting until \"load\"\n"
+    },
+    {
+      "width": 768,
+      "checks": [],
+      "errors": [],
+      "unexpected_network": [],
+      "exception": "Page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:3000/checkers/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:3000/checkers/index.html\", waiting until \"load\"\n"
+    },
+    {
+      "width": 1280,
+      "checks": [],
+      "errors": [],
+      "unexpected_network": [],
+      "exception": "Page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:3000/checkers/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:3000/checkers/index.html\", waiting until \"load\"\n"
+    }
+  ],
+  "chromium": "156.0.8078.79",
+  "passed": 0,
+  "executed": 0,
+  "complete": false
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "checkers",
+  "input": "Chromium touch emulation, not physical hardware",
+  "checks": [
+    {
+      "name": "touch selects a checker and moves it",
+      "pass": true
+    },
+    {
+      "name": "touch undo restores checkers",
+      "pass": true
+    },
+    {
+      "name": "touch tic-tac-toe completes a winning line",
+      "pass": true
+    },
+    {
+      "name": "touch opens the full Chinese-checkers star",
+      "pass": true
+    },
+    {
+      "name": "a touch grab and legal drop moves one marble",
+      "pass": true
+    },
+    {
+      "name": "cancelling a grabbed marble does not play it",
+      "pass": true
+    },
+    {
+      "name": "two-finger pinch enlarges the board",
+      "pass": true
+    },
+    {
+      "name": "pinch keeps the world point anchored between fingers",
+      "pass": true
+    },
+    {
+      "name": "pinching never plays a move",
+      "pass": true
+    },
+    {
+      "name": "one-finger empty-board drag pans the viewport",
+      "pass": true
+    },
+    {
+      "name": "panning never becomes an accidental move",
+      "pass": true
+    },
+    {
+      "name": "zoom buttons still return the board to fit",
+      "pass": true
+    },
+    {
+      "name": "normal taps still work after pinch and drag",
+      "pass": true
+    },
+    {
+      "name": "touch input produced no application errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "passed": 14,
+  "total": 14,
+  "complete": true
+}

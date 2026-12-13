@@ -1,0 +1,45 @@
+{
+  "format": "mitchell-checkers-v2",
+  "variant": "checkers",
+  "moves": [
+    {
+      "from": 46,
+      "to": 39
+    },
+    {
+      "from": 17,
+      "to": 24
+    },
+    {
+      "from": 44,
+      "to": 35
+    },
+    {
+      "from": 19,
+      "to": 28
+    },
+    {
+      "from": 53,
+      "to": 46
+    },
+    {
+      "from": 23,
+      "to": 30
+    },
+    {
+      "from": 35,
+      "to": 26
+    },
+    {
+      "from": 28,
+      "to": 37
+    },
+    {
+      "from": 26,
+      "to": 17
+    }
+  ],
+  "mode": "hot",
+  "cpuSeat": "2",
+  "forcedJumps": false
+}

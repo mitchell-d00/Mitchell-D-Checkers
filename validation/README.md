@@ -100,3 +100,29 @@ the tested 68,581-byte HTML, SHA-256
 The new replay again passed 21 native groups, 136 browser assertions and
 14 touch-emulation checks. See [publication record](publication-20261213/SCOPE.md).
 The earlier activation failure remains historical, rather than the current state.
+
+## Optional captures and king-movement clarification
+
+The new checkers setting defaults to compulsory captures. With it off, a
+player may make a normal move despite an available capture. A started jump
+chain still has to finish, and crowning still ends the turn. Kings have
+always had forward and backward moves/captures; the earlier description
+incorrectly bundled jump distance into “one square at a time.” The wording
+now distinguishes ordinary moves from jumping over a piece.
+
+Each save records its capture rule; earlier saves default to compulsory.
+Undo, autosave, named saves, imports, hints and workers use the active game's
+rule. A changed setting applies only when starting a new game.
+
+`tools/capture_rule_check.py` reaches a real capture-choice position by legal
+play, then tests both rules, save compatibility and mobile input. Repeat:
+
+```sh
+python tools/capture_rule_check.py --url http://127.0.0.1:3000/index.html --output /tmp/checkers-rule-new
+```
+
+Raw outputs and exact source hashes are retained in `optional-captures/`.
+The initial browser attempt found a stale preview listener on port 3000
+that returned empty responses. It did not run application assertions.
+A separate preview on port 3001 served verified source bytes for the rerun.
+No rule test was weakened to work around that environment stop.

@@ -29,6 +29,8 @@ jobs:
           python tools/browser_check.py --kind checkers --source . --output validation/ci-browser --chromium /usr/bin/google-chrome --url http://127.0.0.1:3000/index.html
       - name: Actual touch input
         run: python tools/touch_check.py --kind checkers --output validation/ci-touch --chromium /usr/bin/google-chrome --url http://127.0.0.1:3000/index.html
+      - name: Optional capture rules and saved games
+        run: python tools/capture_rule_check.py --url http://127.0.0.1:3000/index.html --output validation/ci-capture-rule --chromium /usr/bin/google-chrome
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,3 +38,4 @@ jobs:
           path: |
             validation/ci-browser/
             validation/ci-touch/
+            validation/ci-capture-rule/

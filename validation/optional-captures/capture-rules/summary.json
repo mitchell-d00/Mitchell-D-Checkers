@@ -1,0 +1,9 @@
+{
+  "checks": [],
+  "errors": [],
+  "scope": "Chromium mobile touch emulation; local HTTP then offline gameplay",
+  "exception": "Page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:3000/checkers/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:3000/checkers/index.html\", waiting until \"load\"\n",
+  "passed": 0,
+  "total": 0,
+  "complete": false
+}
