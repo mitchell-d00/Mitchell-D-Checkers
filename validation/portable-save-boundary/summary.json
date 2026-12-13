@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "moves": 2000,
+  "export_bytes": 93115,
+  "mode": "local HTTP load; offline import and export",
+  "scope": "Chromium, not physical iPad or Safari"
+}

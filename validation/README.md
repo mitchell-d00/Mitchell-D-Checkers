@@ -70,3 +70,24 @@ These are Chromium touch-emulation observations, not actual iPad hardware tests.
 Pointer-event-capable browsers receive board-specific pinch/pan/grab handling.
 Without that API, native panning and the zoom buttons remain available. All
 application code and gesture handling stay embedded in the single HTML release.
+
+## Portable save boundary
+
+The complete 2,000-move Chinese-checkers record passed UI import and export
+unchanged after network was disabled. Its pretty JSON export is 93,115 bytes,
+below the 100,000-byte import cap. Reproduce with the same local server:
+
+```sh
+python tools/portability_check.py --url http://127.0.0.1:3000/index.html --output /tmp/checkers-portable-new
+```
+
+The fixture contains repeated legally reversible hop cycles. It tests save
+transport at the supported move limit, not the quality of a 2,000-move game.
+
+## Publication
+
+Game PR #1 merged at `90dd3c967a53fac25581a5b9badac0bbf028e753`. All hosted
+rules/build, browser and touch jobs passed on the candidate and merged main.
+The Pages creation API returned HTTP 403 (`Resource not accessible by integration`);
+the site was not configured at this closeout. This is a hosting permission
+limit, not a successful deployment. See README for the remaining settings step.
