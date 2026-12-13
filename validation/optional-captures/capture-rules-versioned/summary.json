@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "name": "forced captures default on",
+      "pass": true
+    },
+    {
+      "name": "pending preference does not rewrite current game rules",
+      "pass": true
+    },
+    {
+      "name": "new game applies optional capture rule",
+      "pass": true
+    },
+    {
+      "name": "king movement and jump distance are explicit",
+      "pass": true
+    },
+    {
+      "name": "optional mode accepts a quiet move while a capture is available",
+      "pass": true
+    },
+    {
+      "name": "portable save carries the false rule and refuses older readers",
+      "pass": true
+    },
+    {
+      "name": "autosave restores optional-rule position",
+      "pass": true
+    },
+    {
+      "name": "undo replays using the saved optional rule",
+      "pass": true
+    },
+    {
+      "name": "optional game round-trips through import",
+      "pass": true
+    },
+    {
+      "name": "named save restores its own rule",
+      "pass": true
+    },
+    {
+      "name": "compulsory mode refuses that same quiet move",
+      "pass": true
+    },
+    {
+      "name": "compulsory mode accepts its legal capture",
+      "pass": true
+    },
+    {
+      "name": "old saves without a rule remain compulsory",
+      "pass": true
+    },
+    {
+      "name": "non-boolean imported rule is refused without replacing game",
+      "pass": true
+    },
+    {
+      "name": "checkers rule control hides for tic-tac-toe",
+      "pass": true
+    },
+    {
+      "name": "checkers rule control hides for Chinese checkers",
+      "pass": true
+    },
+    {
+      "name": "returning restores the checkers rule",
+      "pass": true
+    },
+    {
+      "name": "no application errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "scope": "Chromium mobile touch emulation; local HTTP then offline gameplay",
+  "passed": 18,
+  "total": 18,
+  "complete": true
+}

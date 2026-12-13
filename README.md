@@ -83,7 +83,9 @@ Some managed browsers block local files or workers.
 
 **New game** applies the chosen mode, seat and forced-jumps rule. The library holds local copies;
 export keeps a portable file. Import checks every move against its saved rule before replacing anything.
-Older saves without a rule retain compulsory captures.
+Older saves without a rule retain compulsory captures. Optional-capture exports
+use version two so earlier builds refuse them rather than silently changing
+the rule; reopen them with this version or later.
 Browser storage is device/origin-local and can be cleared. Move records are
 bounded to 1,000 checkers steps or 2,000 Chinese-checkers moves; the UI stops
 recording at the limit rather than silently discarding a save.

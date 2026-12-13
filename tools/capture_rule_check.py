@@ -30,7 +30,7 @@ with sync_playwright() as p:
   page.locator('#mode').select_option('hot');page.locator('#new').tap();check('new game applies optional capture rule','Forced jumps are off' in page.locator('#rules').inner_text())
   check('king movement and jump distance are explicit','Kings move one square diagonally forward or backward' in page.locator('#rules').inner_text() and 'empty square beyond' in page.locator('#rules').inner_text())
   load(fixture['game'],'optional-input.json');base=count();play(fixture['quiet']);check('optional mode accepts a quiet move while a capture is available',count()==base+1)
-  details('Game library & move record');path,doc=export('optional-export.json');check('portable save carries the actual false rule',doc.get('forcedJumps') is False)
+  details('Game library & move record');path,doc=export('optional-export.json');check('portable save carries the false rule and refuses older readers',doc.get('forcedJumps') is False and doc.get('format')=='mitchell-checkers-v2')
   c.set_offline(False);page.reload();page.wait_for_selector('#board .cell');c.set_offline(True);check('autosave restores optional-rule position',count()==base+1 and not page.locator('#forcedJumps').is_checked())
   page.locator('#undo').tap();check('undo replays using the saved optional rule',count()==base)
   load(doc,'optional-roundtrip.json');check('optional game round-trips through import',count()==base+1 and not page.locator('#forcedJumps').is_checked())

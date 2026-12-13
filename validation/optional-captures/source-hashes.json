@@ -1,11 +1,11 @@
 {
-  "index.html": "0edd7df137da9265fd3247ad9790b3607ebdf817f5d61f63e252aee5e1a20a7d",
+  "index.html": "bb734dcaeb1cfc21c5e11e04d97c2de083499de1e758827af42f826a57fa7c76",
   "src/index.template.html": "3714338668df632f9b54673b498766976a73e081aed25ab06dfdbdee954197a7",
   "src/engine.js": "48f5d81c56bf831ffd142549c0570ab047cda9589a42ee38d7d66fc851cab8fd",
   "src/style.css": "084d1d1c148fbdffa98715b82247c2459ee685718e71da4b15cd522ae11cf40f",
-  "src/app.js": "e638d3f60df9cff6c65e8697f63d13cb03b04563f0a9d890764d4bd4b6d06360",
+  "src/app.js": "302d87898829a0cea51701474ae9787003fec372ab4ac417a8328d29988346b0",
   "src/star-gestures.js": "de68774cd4e24dc6bdd82321d82803de8ac147bba086999ac7d8080302f04052",
   "src/comfort.js": "8067e0395eb33ad3da31756bc153b344360f8762c3b6413a2f7b4feb812837f0",
-  "tools/capture_rule_check.py": "818be0f39307234efd45b7fc72318414259c9469e30e06ba810ebe29984c4946",
+  "tools/capture_rule_check.py": "15a388deec1509f925fe4f861b9c1fbb9c11db027fdd4a1aa07aca9ec6ef7627",
   "tests/rules.cjs": "9948dd81a000059eb9a93f34fd1c97301fdf5023730da5e6a8ca5e34079e5058"
 }

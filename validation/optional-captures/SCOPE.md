@@ -32,3 +32,8 @@ HTML. This avoids unnecessary Jekyll processing; it is a bounded publication
 change whose success still requires public byte readback. The hosted
 artifact download could not be inspected because storage returned Forbidden.
 No claim is made that Jekyll caused the earlier empty public response.
+
+Optional-capture exports use format version two. Earlier builds only accept
+version one, so they refuse these files instead of silently imposing their
+compulsory-capture rule. The new reader continues to import earlier version
+one games. A final focused rerun covers this format boundary.
