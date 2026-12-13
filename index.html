@@ -1,0 +1,347 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Mitchell D Checkers: a complete offline checkers table, with local computer opponents and a tic-tac-toe room."><meta name="theme-color" content="#22664b"><title>Mitchell D Checkers · Three games, one table</title><link rel="icon" href="logo.svg" type="image/svg+xml"><style>:root{color-scheme:light;--bg:#eeeae2;--paper:#fffdf8;--ink:#242a26;--muted:#657068;--line:#d5d8ce;--accent:#22664b;--soft:#e2eee4;--gold:#b58238;--felt:#21694f;--felt2:#1d6048;--rail:#513929;--shadow:0 14px 38px #23332619;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#ffffff77,transparent 65%),var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}button,input,select{font:inherit}button,select,input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:.6rem .8rem}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}button:disabled{opacity:.48;cursor:default}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.primary:hover:not(:disabled){filter:brightness(1.12);background:var(--accent)}a{color:var(--accent);text-underline-offset:3px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}select{width:100%}label{font-size:.9rem;color:var(--muted);display:grid;gap:.35rem}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.check{display:flex;align-items:center;gap:.7rem;min-height:44px}.skip{position:absolute;top:-100px}.skip:focus{top:0;z-index:20;background:var(--paper);padding:1rem}.topbar{border-bottom:1px solid var(--line);background:var(--paper)}.topbar-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 24px}.brand{font-family:Georgia,serif;font-size:1.35rem;font-weight:bold;letter-spacing:-.04em;display:flex;gap:.65rem;align-items:center}.brand-mark{display:inline-grid;place-items:center;width:36px;height:36px;background:var(--accent);color:white;border-radius:50%;font:1.3rem Georgia}.top-links{display:flex;gap:1rem;font-size:.85rem;flex-wrap:wrap}main{max-width:1180px;margin:auto;padding:32px 24px 40px}.intro{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:24px}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;font-weight:750;color:var(--accent);margin:0 0 .45rem}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.1;margin:0}h1{font-size:clamp(2.5rem,6vw,4.2rem);letter-spacing:-.055em}h2{font-size:1.65rem}h3{font-size:1.2rem}.intro p:last-child{margin:.65rem 0 0;color:var(--muted);max-width:58ch}.pill{white-space:nowrap;font-size:.8rem;border:1px solid var(--line);border-radius:100px;padding:.4rem .8rem;background:var(--paper);color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:24px;align-items:start}.table{min-width:0}.players{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.player{display:flex;align-items:center;gap:.65rem;border:1px solid var(--line);border-radius:12px;padding:12px 15px;background:var(--paper);min-width:0;box-shadow:var(--shadow)}.player.active{border-color:var(--accent);box-shadow:inset 0 -3px var(--accent),var(--shadow)}.player .disc{width:32px;height:32px;flex:none;font-size:17px}.player strong{font-size:.95rem;display:block;overflow-wrap:anywhere}.who{font-size:.78rem;color:var(--muted)}.score{font:2rem Georgia;font-variant-numeric:tabular-nums;margin-left:auto}.board-wrap{border-radius:18px;padding:15px;background:linear-gradient(130deg,#ffffff24,transparent),repeating-linear-gradient(6deg,transparent 0 4px,#00000009 5px 6px),var(--rail);box-shadow:0 12px 26px #182c2640,inset 0 0 0 1px #ffffff4a,inset 0 -5px 0 #0000003b}.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;aspect-ratio:1;background:#072c22;border:2px solid #0b3024;border-radius:6px;overflow:hidden}.cell{position:relative;min-height:0;border:0;border-radius:0;background:radial-gradient(ellipse at top,#ffffff07,transparent),var(--felt);padding:0;display:flex;align-items:center;justify-content:center;aspect-ratio:1;touch-action:manipulation}.cell:nth-child(16n+2),.cell:nth-child(16n+4),.cell:nth-child(16n+6),.cell:nth-child(16n+8),.cell:nth-child(16n+9),.cell:nth-child(16n+11),.cell:nth-child(16n+13),.cell:nth-child(16n+15){background-color:var(--felt2)}.cell:hover:not(:disabled){background:var(--felt2);box-shadow:inset 0 0 0 2px #e9d19488}.cell:focus-visible{outline-offset:-4px;z-index:2}.disc{display:grid;place-items:center;width:79%;height:79%;border-radius:50%;font-size:clamp(16px,3.6vw,30px);font-weight:600;background-size:cover;background-position:center;box-shadow:0 4px 3px #0007,inset 0 1px 2px #fff8,inset 0 -4px 4px #0003;user-select:none}.disc.p1{background-color:#222b2a;color:#f8fbf3;border:1px solid #81908c;background-image:radial-gradient(ellipse at 35% 20%,#52605c,transparent 60%)}.disc.p2{background-color:#f1f0df;color:#25372d;border:1px solid #fff;background-image:radial-gradient(ellipse at 35% 20%,#fff,transparent 60%)}.disc.changed{animation:arrive .28s ease-out}.cell.last::before{content:"";position:absolute;inset:4px;border:2px solid #eed398;border-radius:50%;pointer-events:none}.cell.valid::after{content:"";position:absolute;width:17%;height:17%;border:1px solid #fff8;border-radius:50%;background:#f0d18e9c;pointer-events:none}.cell.valid.hinted::after{width:30%;height:30%;background:#ffe5a2;box-shadow:0 0 0 5px #edcf6d44}.coordinate{position:absolute;bottom:2px;left:4px;color:#ffffffe0;font-size:clamp(8px,1.3vw,12px);pointer-events:none}.status-bar{display:flex;align-items:center;gap:12px;padding:18px 2px 12px;min-height:80px}.turn-mark{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}.status-copy strong{display:block;font-size:1rem}.status-copy small{color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:8px}.toolbar button{flex:1;white-space:nowrap}.rail{display:grid;gap:14px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-body{padding:18px 20px;display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted,.fine{color:var(--muted);font-size:.85rem}.fine{margin:0}.panel summary{cursor:pointer;padding:18px 20px;font-weight:650;min-height:55px}.panel details .panel-body{padding-top:0}.panel summary+div{border-top:1px solid var(--line)}.history{font-family:ui-monospace,monospace;font-size:.85rem;max-height:160px;overflow:auto;display:flex;flex-wrap:wrap;gap:6px}.move{padding:5px 8px;background:var(--soft);border-radius:5px}.library-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.library-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}.library-item button{min-height:38px;padding:.3rem .6rem}.image-input{max-width:100%;font-size:.78rem}.token-fields{display:grid;gap:10px}.rules{padding:0 0 0 20px;margin:0;color:var(--muted);font-size:.9rem}.rules li{margin:.45rem 0}.footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}.toast{font-size:.85rem;min-height:1.5rem;color:var(--accent)}[hidden]{display:none!important}.segmented{display:flex;gap:6px;flex-wrap:wrap}.segmented button[aria-pressed=true]{background:var(--accent);color:white}.board.checkers .cell.light{background:#e4d6b8;cursor:default}.board.checkers .cell.dark{background:var(--felt)}.cell.selected{box-shadow:inset 0 0 0 3px #ffe9a6}.disc.red{background:radial-gradient(ellipse at 35% 20%,#ef9473,#ad3d2c 70%);color:#fff2cf;border:2px solid #ec9776}.disc.black{background:radial-gradient(ellipse at 35% 20%,#66665e,#252b2a 70%);color:#f5dfa8;border:2px solid #8f9589}.disc.king::after{content:"♛";font-size:1.7em;line-height:1}.board.ttt{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:transparent;border:0}.board.ttt .cell{background:var(--paper);border-radius:10px;font:clamp(2rem,12vw,5rem) Georgia;color:var(--accent)}.board.ttt .cell.winning{background:var(--soft);box-shadow:inset 0 0 0 3px var(--gold)}.progress{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.progress>span{display:block;height:100%;background:var(--accent);transition:width .2s}
+:root[data-board=walnut]{--felt:#826750;--felt2:#755a45;--rail:#3e2d24}:root[data-board=midnight]{--felt:#274a62;--felt2:#244357;--rail:#1d2c3b}:root[data-board=slate]{--felt:#566965;--felt2:#4d605c;--rail:#303b39}
+@media(prefers-color-scheme:dark){:root:not([data-ui=light]){color-scheme:dark;--bg:#141d19;--paper:#1d2822;--ink:#edf1e7;--muted:#a0b1a5;--line:#36483c;--accent:#8ac8a1;--soft:#2b4133;--shadow:0 14px 38px #0003} :root:not([data-ui=light]) button.primary{color:#14261b}}
+:root[data-ui=dark]{color-scheme:dark;--bg:#141d19;--paper:#1d2822;--ink:#edf1e7;--muted:#a0b1a5;--line:#36483c;--accent:#8ac8a1;--soft:#2b4133;--shadow:0 14px 38px #0003}:root[data-ui=dark] button.primary{color:#14261b}
+@keyframes arrive{from{transform:rotateY(80deg) scale(.85)}to{transform:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}:root[data-motion=off] *{animation:none!important;transition:none!important}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.intro .pill{display:none}.rail{grid-template-columns:1fr 1fr}.rail>.panel:first-child{grid-column:1/-1}main{max-width:720px}.board-wrap{padding:12px}}@media(max-width:520px){main{padding:24px 12px}.topbar-inner{padding:12px}.top-links{gap:.7rem;font-size:.75rem}.intro{margin-bottom:20px}.rail{grid-template-columns:1fr}.player{padding:10px;gap:8px}.player .disc{width:28px;height:28px}.player strong{font-size:.85rem}.score{font-size:1.7rem}.panel-body{padding:16px}.panel-head{padding:16px}.board-wrap{padding:9px;border-radius:12px}.toolbar button{padding:.6rem .5rem;font-size:.85rem}.footer{font-size:.75rem}.brand{font-size:1.12rem}.coordinate{font-size:8px}.board{gap:1px}}
+
+/* Palette and contrast options follow Mitchell D Chess. */
+input[type=color]{min-height:44px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:4px;cursor:pointer}
+.disc.p1,.disc.red{background-color:var(--piece0,#262321);background-image:radial-gradient(ellipse at 35% 18%,#ffffff35,transparent 65%);color:var(--piece0-line,#fff);border:2px solid var(--piece0-line,#fff)}
+.disc.p2,.disc.black{background-color:var(--piece1,#fbfaf5);background-image:radial-gradient(ellipse at 35% 18%,#ffffff35,transparent 65%);color:var(--piece1-line,#000);border:2px solid var(--piece1-line,#000)}
+.board.checkers .cell.light{background:var(--sq-light,#eeeed2)}
+.cell.valid::after{border:2px solid #15382b;background:#ffda7c;box-shadow:0 0 0 1px #fff8}
+:root[data-lastmove=off] .cell.last::before{display:none}
+:root[data-flipped=true] .board{transform:rotate(180deg)}
+:root[data-flipped=true] .board .cell{transform:rotate(180deg)}
+
+.board-wrap.star-table{height:min(75vw,650px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(140deg,#775843,#3d2b22)}
+.board.chinese{display:block;position:relative;min-width:290px;background:radial-gradient(ellipse,#d0b58a,#a27d50);border:0;border-radius:50%;overflow:visible;}
+.board.chinese .cell{position:absolute;width:5.4%;height:5.4%;border-radius:50%;background:#6e5947;box-shadow:inset 0 2px 4px #0008,0 1px #fff5;}
+.board.chinese .cell.camp0,.board.chinese .cell.camp3{background:#473b34;box-shadow:inset 0 2px 4px #0008,0 0 0 2px #cf745a;}
+.board.chinese .cell .disc{width:83%;height:83%;border-width:1px;}
+.board.chinese .cell.last::before{inset:0;border-radius:50%;}
+.board.chinese .cell.valid::after{width:45%;height:45%;}
+.board.chinese .cell.selected{outline:3px solid #ffedb5;outline-offset:2px;box-shadow:0 0 0 3px #573c28;}
+@media(max-width:520px){.board-wrap.star-table{height:86vw;}.board.chinese .cell.selected{outline-width:2px;}}
+
+.coordinate{background:#10261dbb;color:#fff;border-radius:2px;padding:0 2px;}
+
+.board-wrap.star-table{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
+.star-table[data-panning=true],.star-table[data-panning=true] .cell{cursor:grabbing;}
+.star-table .cell{touch-action:none;}
+.drag-marble{position:fixed;z-index:1000;pointer-events:none;margin:0;transform:translate(-50%,-70%);opacity:.95;box-shadow:0 6px 15px #0006;}
+.drag-origin .disc{opacity:.35;}
+.star-table[data-pointer-gestures=off],.star-table[data-pointer-gestures=off] .cell{touch-action:pan-x pan-y;}
+</style></head>
+<body><a class="skip" href="#game">Skip to game</a><header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">♛</span> Mitchell’s Game Library</div><nav class="top-links" aria-label="More games"><a href="https://mitchell-d00.github.io/Mitchell-D-Chess-/">Chess</a><a href="https://mitchell-d00.github.io/AI-Othello/">Othello</a><a href="https://mitchell-d00.github.io/Puzzle-Parlour/">Puzzle Parlour</a></nav></div></header>
+<main id="game"><div class="intro"><div><p class="eyebrow">The board-game room</p><h1 id="title">Mitchell D Checkers</h1><p id="subtitle">A familiar table. A fresh challenge. Find your next good move.</p></div><span class="pill">Offline · No account · Three games</span></div>
+<div class="segmented" aria-label="Choose a game" style="margin-bottom:20px"><button id="choose-checkers" aria-pressed="true">Checkers</button><button id="choose-ttt" aria-pressed="false">Tic-tac-toe</button><button id="choose-chinese" aria-pressed="false">Chinese checkers</button></div>
+<div id="star-zoom" class="toolbar" hidden style="margin-bottom:16px;max-width:420px"><button id="zoom-out">Zoom out</button><span class="pill" id="zoom-label">100%</span><button id="zoom-in">Zoom in</button></div><div class="workspace"><section class="table" aria-label="Game table"><div class="players"><div class="player" id="panel0"><span class="disc red" id="mini0" aria-hidden="true"></span><div><strong id="name0">Red</strong><span class="who" id="who0">You</span></div><span class="score" id="score0">12</span></div><div class="player" id="panel1"><span class="disc black" id="mini1" aria-hidden="true"></span><div><strong id="name1">Black</strong><span class="who" id="who1">Computer</span></div><span class="score" id="score1">12</span></div></div>
+<div class="board-wrap"><div id="board" class="board checkers" role="group" aria-label="Game board. Use arrow keys to move focus, Enter to select or play."></div></div>
+<div class="status-bar"><span class="turn-mark" aria-hidden="true"></span><div class="status-copy" role="status" aria-live="polite"><strong id="status">Red to move</strong><small id="detail">Select a piece, then its destination.</small></div></div><div class="toolbar"><button id="undo">Undo turn</button><button id="hint">Show a hint</button><button id="new" class="primary">New game</button></div><p id="feedback" class="toast" role="status"></p></section>
+<aside class="rail" aria-label="Options and game library"><section class="panel"><header class="panel-head"><h2>Your table</h2><span id="move-count" class="pill">Move 1</span></header><div class="panel-body"><label>Play mode<select id="mode"><option value="cpu">You vs computer</option><option value="hot">Pass and play</option></select></label><div class="two"><label>Your seat<select id="cpuSeat"><option value="2">First player</option><option value="1">Second player</option></select></label><label>Computer level<select id="strength"><option value="quick">Quick</option><option value="club" selected>Club</option><option value="strong">Challenge</option></select></label></div><p class="fine" id="level-note">Club looks ahead for captures and promotions.</p><p class="fine">Mode and seat apply to a new game. All three games keep separate progress.</p></div></section>
+<section class="panel"><details><summary>Board &amp; comfort</summary><div class="panel-body"><div class="two"><label>Table finish<select id="boardTheme"><option value="forest">Club green</option><option value="tournament">Tournament</option><option value="walnut">Walnut</option><option value="ocean">Ocean</option><option value="slate">Slate</option><option value="coral">Coral</option><option value="violet">Violet</option><option value="midnight">Midnight</option><option value="mint">Mint</option><option value="contrast">High contrast</option><option value="sand">Blue & sand</option><option value="custom">Custom colours</option></select></label><label>Appearance<select id="theme"><option value="auto">Follow device</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div><div class="two"><label>Light squares<input type="color" id="lightSquare" value="#21694f"></label><label>Dark squares<input type="color" id="darkSquare" value="#1d6048"></label></div><label>Piece colours<select id="pieceTheme"><option value="classic">Classic</option><option value="ivory">Ivory & ebony</option><option value="ice">Ice & fire</option><option value="metal">Gold & silver</option><option value="mint">Mint & plum</option><option value="sky">Sky & ink</option><option value="contrast">High contrast</option><option value="custom">Custom colours</option></select></label><div class="two"><label>First side<input type="color" id="firstPiece" value="#262321"></label><label>Second side<input type="color" id="secondPiece" value="#fbfaf5"></label></div><label class="check"><input type="checkbox" id="lastmove" checked>Highlight last move</label><label class="check"><input type="checkbox" id="flipBoard">Flip board</label><button id="reset-colors">Reset board and piece colours</button><label class="check"><input id="hints" type="checkbox" checked>Show legal destinations</label><label class="check"><input id="coords" type="checkbox">Board coordinates</label><label class="check"><input id="sound" type="checkbox">Move sounds</label><label class="check"><input id="motion" type="checkbox" checked>Piece animations</label></div></details></section>
+<section class="panel"><details><summary>Game library &amp; move record</summary><div class="panel-body"><p class="fine">Games resume on this browser. Save a named copy or export a file to keep it elsewhere.</p><label>Game name<input id="save-name" maxlength="50" type="text" placeholder="A game worth keeping"></label><button id="save">Save this game</button><ul id="library" class="library-list"></ul><div class="two"><button id="export">Export game</button><label>Import game<input id="import" type="file" accept="application/json,.json" class="image-input"></label></div><div id="history" class="history" aria-label="Move history"></div></div></details></section>
+<section class="panel"><details open><summary>Rules at this table</summary><div class="panel-body" id="rules"></div></details></section></aside></div><footer class="footer"><span>Made by Mitchell D. McPhetridge · MIT</span><span>Local computer play · No accounts or uploads · <a href="https://nabu-observation-index.games-inc-5395.chatgpt.site/">Explore Nabu</a></span></footer></main>
+<script>const MitchellCheckers = (()=>{
+ const side=v=>v>2?v-2:v;
+ const inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+ const key=s=>s.board.join('')+':'+s.current;
+ function initial(){const board=Array(64).fill(0);for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2&&r!==3&&r!==4)board[r*8+c]=r<3?2:1;const s={board,current:1,forced:null,quiet:0,over:false,winner:null,drawReason:null,positions:[]};s.positions=[key(s)];return s;}
+ function steps(board,from,captures){
+  const piece=board[from],p=side(piece);if(!p)return[];
+  const r=Math.floor(from/8),c=from%8,directions=piece>2?[-1,1]:[p===1?-1:1],result=[];
+  for(const dr of directions)for(const dc of [-1,1]){
+   const nr=r+dr,nc=c+dc;if(!inside(nr,nc))continue;
+   const near=nr*8+nc;
+   if(captures){const tr=r+dr*2,tc=c+dc*2;if(inside(tr,tc)&&board[near]&&side(board[near])!==p&&!board[tr*8+tc])result.push({from,to:tr*8+tc,capture:near});}
+   else if(!board[near])result.push({from,to:near,capture:null});
+  }return result;
+ }
+ function legal(s){
+  if(s.over)return[];
+  if(s.forced!==null)return steps(s.board,s.forced,true);
+  let captures=[],plain=[];
+  for(let i=0;i<64;i++)if(side(s.board[i])===s.current){captures.push(...steps(s.board,i,true));plain.push(...steps(s.board,i,false));}
+  return captures.length?captures:plain;
+ }
+ function apply(s,requested){
+  if(!requested||!Number.isInteger(requested.from)||!Number.isInteger(requested.to))throw Error('Invalid move');
+  const move=legal(s).find(m=>m.from===requested.from&&m.to===requested.to);if(!move)throw Error('Illegal checkers move');
+  const next={...s,board:s.board.slice(),positions:s.positions.slice()},piece=s.board[move.from],mover=s.current;
+  next.board[move.from]=0;next.board[move.to]=piece;if(move.capture!==null)next.board[move.capture]=0;
+  const row=Math.floor(move.to/8),promotes=piece<=2&&(mover===1?row===0:row===7);
+  if(promotes)next.board[move.to]=mover+2;
+  next.quiet=move.capture!==null||piece<=2?0:s.quiet+1;next.forced=null;
+  if(move.capture!==null&&!promotes&&steps(next.board,move.to,true).length){next.forced=move.to;return next;}
+  next.current=3-mover;
+  if(!legal(next).length){next.over=true;next.winner=mover;return next;}
+  next.positions.push(key(next));
+  if(next.quiet>=80){next.over=true;next.drawReason='Forty moves each without a capture or a man move';}
+  else if(next.positions.filter(k=>k===key(next)).length>=3){next.over=true;next.drawReason='The same position occurred three times';}
+  return next;
+ }
+ function replay(moves){if(!Array.isArray(moves)||moves.length>1000)throw Error('Invalid move list');return moves.reduce((s,m)=>apply(s,m),initial());}
+ function evaluate(s,p){if(s.over)return s.winner===null?0:s.winner===p?100000:-100000;let score=0;for(let i=0;i<64;i++){const v=s.board[i];if(!v)continue;const who=side(v),r=Math.floor(i/8),c=i%8;score+=(who===p?1:-1)*((v>2?175:100)+(v<=2?(who===1?7-r:r)*5:0)+(c>1&&c<6&&r>1&&r<6?8:0));}return score;}
+ function choose(s,level='club'){
+  const options=legal(s);if(!options.length)return null;const p=s.current,max=level==='quick'?1:level==='strong'?6:4;
+  let nodes=0;const limit=level==='strong'?26000:9000;
+  function search(position,depth,a,b){if(position.over||depth<=0||++nodes>limit)return evaluate(position,p);const moves=legal(position),maximize=position.current===p;let best=maximize?-Infinity:Infinity;for(const move of moves){const n=apply(position,move),v=search(n,depth-(n.current!==position.current?1:0),a,b);best=maximize?Math.max(best,v):Math.min(best,v);if(maximize)a=Math.max(a,best);else b=Math.min(b,best);if(a>=b||nodes>limit)break;}return best;}
+  let best=options[0],value=-Infinity;
+  for(const move of options){const n=apply(s,move),v=search(n,max-(n.current!==s.current?1:0),-Infinity,Infinity);if(v>value){value=v;best=move;}}
+  return {from:best.from,to:best.to};
+ }
+ return {initial,legal,apply,replay,choose,side};
+})();
+const MitchellTicTacToe = (()=>{
+ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const initial=()=>({board:Array(9).fill(0),current:1,over:false,winner:null,winning:[]});
+ function legal(s){return s.over?[]:s.board.flatMap((v,i)=>v?[]:[i]);}
+ function apply(s,m){if(!Number.isInteger(m)||!legal(s).includes(m))throw Error('Illegal tic-tac-toe move');const next={...s,board:s.board.slice(),current:3-s.current};next.board[m]=s.current;const win=lines.find(l=>l.every(i=>next.board[i]===s.current));if(win){next.over=true;next.winner=s.current;next.winning=win.slice();}else if(next.board.every(Boolean))next.over=true;return next;}
+ function replay(moves){if(!Array.isArray(moves)||moves.length>9)throw Error('Invalid move list');return moves.reduce((s,m)=>apply(s,m),initial());}
+ function choose(s,level='club'){
+  const options=legal(s);if(!options.length)return null;
+  if(level==='quick')return options[Math.floor(Math.random()*options.length)];
+  const p=s.current;
+  function search(n,depth){if(n.over)return n.winner===null?0:n.winner===p?10-depth:depth-10;const values=legal(n).map(m=>search(apply(n,m),depth+1));return n.current===p?Math.max(...values):Math.min(...values);}
+  let best=options[0],score=-Infinity;
+  for(const move of options){const value=search(apply(s,move),0);if(value>score){score=value;best=move;}}return best;
+ }
+ return {initial,legal,apply,replay,choose};
+})();
+const MitchellChineseCheckers=(()=>{
+ const directions=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],all=new Map(),arms=[];
+ const tag=(q,r)=>q+','+r;
+ for(let q=-4;q<=4;q++)for(let r=-4;r<=4;r++)if(Math.abs(q+r)<=4)all.set(tag(q,r),{q,r});
+ const top=[];for(let k=1;k<=4;k++)for(let q=k;q<=4;q++)top.push({q,r:-4-k});
+ for(let arm=0;arm<6;arm++){const triangle=top.map(p=>({...p}));for(const p of triangle){for(let turn=0;turn<arm;turn++){const q=p.q;p.q=-p.r;p.r=q+p.r;}all.set(tag(p.q,p.r),p);}arms.push(triangle);}
+ const coords=[...all.values()].sort((a,b)=>a.r-b.r||a.q-b.q),index=new Map(coords.map((p,i)=>[tag(p.q,p.r),i]));
+ const camps=arms.map(arm=>arm.map(p=>index.get(tag(p.q,p.r))));
+ const homes={1:camps[3],2:camps[0]},goals={1:camps[0],2:camps[3]};
+ const layout=coords.map((p,i)=>({index:i,q:p.q,r:p.r,x:50+(p.q+p.r/2)*Math.sqrt(3)*3.65,y:50+p.r*1.5*3.65,camp:camps.findIndex(a=>a.includes(i))}));
+ function initial(){const board=Array(coords.length).fill(0);for(const i of homes[1])board[i]=1;for(const i of homes[2])board[i]=2;return {board,current:1,over:false,winner:null,forced:null};}
+ function legal(s){
+  if(s.over)return[];const moves=[];
+  for(let from=0;from<s.board.length;from++)if(s.board[from]===s.current){
+   const p=coords[from];
+   for(const [dq,dr]of directions){const to=index.get(tag(p.q+dq,p.r+dr));if(to!==undefined&&!s.board[to])moves.push({from,to,path:[to],hop:false,capture:null});}
+   const occupied=s.board.slice();occupied[from]=0;const seen=new Set([from]),queue=[{at:from,path:[]}];
+   for(let n=0;n<queue.length;n++){
+    const step=queue[n],a=coords[step.at];
+    for(const [dq,dr]of directions){const mid=index.get(tag(a.q+dq,a.r+dr)),to=index.get(tag(a.q+dq*2,a.r+dr*2));
+     if(mid!==undefined&&to!==undefined&&occupied[mid]&&!occupied[to]&&!seen.has(to)){seen.add(to);const path=[...step.path,to];moves.push({from,to,path,hop:true,capture:null});queue.push({at:to,path});}
+    }
+   }
+  }return moves;
+ }
+ function apply(s,requested){
+  if(!requested||!Number.isInteger(requested.from)||!Number.isInteger(requested.to))throw Error('Invalid Chinese checkers move');
+  const move=legal(s).find(m=>m.from===requested.from&&m.to===requested.to);if(!move)throw Error('Illegal Chinese checkers move');
+  return applyKnown(s,move);
+ }
+ function applyKnown(s,move){
+  const next={...s,board:s.board.slice(),current:3-s.current};next.board[move.from]=0;next.board[move.to]=s.current;
+  if(goals[s.current].every(i=>next.board[i]===s.current)){next.over=true;next.winner=s.current;}return next;
+ }
+ function replay(moves){if(!Array.isArray(moves)||moves.length>2000)throw Error('Invalid move list');return moves.reduce((s,m)=>apply(s,m),initial());}
+ const distance=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs((a.q+a.r)-(b.q+b.r)));
+ function value(s,p){if(s.over)return s.winner===p?100000:-100000;let score=0;for(let i=0;i<s.board.length;i++)if(s.board[i]){const player=s.board[i],tip=coords[goals[player].find(i=>Math.abs(coords[i].r)===8)],d=distance(coords[i],tip);score+=(player===p?1:-1)*(-d*10+(goals[player].includes(i)?35:0));}return score;}
+ function choose(s,level='club'){
+  const p=s.current,depth=level==='quick'?1:level==='strong'?3:2;let nodes=0;
+  function ordered(position){return legal(position).map(move=>({move,next:applyKnown(position,move)})).sort((a,b)=>value(b.next,position.current)-value(a.next,position.current)).slice(0,level==='strong'?10:7);}
+  function search(position,left){if(position.over||left===0||++nodes>900)return value(position,p);const scores=ordered(position).map(row=>search(row.next,left-1));return position.current===p?Math.max(...scores):Math.min(...scores);}
+  let best=null,score=-Infinity;
+  for(const {move,next}of ordered(s)){const v=search(next,depth-1);if(v>score){score=v;best={from:move.from,to:move.to};}}return best;
+ }
+ return {initial,legal,apply,replay,choose,layout,camps,homes,goals};
+})();
+if(typeof module!=='undefined')module.exports={Checkers:MitchellCheckers,TicTacToe:MitchellTicTacToe,Chinese:MitchellChineseCheckers};
+</script><script>const MITCHELL_WORKER_SOURCE="const MitchellCheckers = (()=>{\n const side=v=>v>2?v-2:v;\n const inside=(r,c)=>r>=0&&r\u003c8&&c>=0&&c\u003c8;\n const key=s=>s.board.join('')+':'+s.current;\n function initial(){const board=Array(64).fill(0);for(let r=0;r\u003c8;r++)for(let c=0;c\u003c8;c++)if((r+c)%2&&r!==3&&r!==4)board[r*8+c]=r\u003c3?2:1;const s={board,current:1,forced:null,quiet:0,over:false,winner:null,drawReason:null,positions:[]};s.positions=[key(s)];return s;}\n function steps(board,from,captures){\n  const piece=board[from],p=side(piece);if(!p)return[];\n  const r=Math.floor(from/8),c=from%8,directions=piece>2?[-1,1]:[p===1?-1:1],result=[];\n  for(const dr of directions)for(const dc of [-1,1]){\n   const nr=r+dr,nc=c+dc;if(!inside(nr,nc))continue;\n   const near=nr*8+nc;\n   if(captures){const tr=r+dr*2,tc=c+dc*2;if(inside(tr,tc)&&board[near]&&side(board[near])!==p&&!board[tr*8+tc])result.push({from,to:tr*8+tc,capture:near});}\n   else if(!board[near])result.push({from,to:near,capture:null});\n  }return result;\n }\n function legal(s){\n  if(s.over)return[];\n  if(s.forced!==null)return steps(s.board,s.forced,true);\n  let captures=[],plain=[];\n  for(let i=0;i\u003c64;i++)if(side(s.board[i])===s.current){captures.push(...steps(s.board,i,true));plain.push(...steps(s.board,i,false));}\n  return captures.length?captures:plain;\n }\n function apply(s,requested){\n  if(!requested||!Number.isInteger(requested.from)||!Number.isInteger(requested.to))throw Error('Invalid move');\n  const move=legal(s).find(m=>m.from===requested.from&&m.to===requested.to);if(!move)throw Error('Illegal checkers move');\n  const next={...s,board:s.board.slice(),positions:s.positions.slice()},piece=s.board[move.from],mover=s.current;\n  next.board[move.from]=0;next.board[move.to]=piece;if(move.capture!==null)next.board[move.capture]=0;\n  const row=Math.floor(move.to/8),promotes=piece\u003c=2&&(mover===1?row===0:row===7);\n  if(promotes)next.board[move.to]=mover+2;\n  next.quiet=move.capture!==null||piece\u003c=2?0:s.quiet+1;next.forced=null;\n  if(move.capture!==null&&!promotes&&steps(next.board,move.to,true).length){next.forced=move.to;return next;}\n  next.current=3-mover;\n  if(!legal(next).length){next.over=true;next.winner=mover;return next;}\n  next.positions.push(key(next));\n  if(next.quiet>=80){next.over=true;next.drawReason='Forty moves each without a capture or a man move';}\n  else if(next.positions.filter(k=>k===key(next)).length>=3){next.over=true;next.drawReason='The same position occurred three times';}\n  return next;\n }\n function replay(moves){if(!Array.isArray(moves)||moves.length>1000)throw Error('Invalid move list');return moves.reduce((s,m)=>apply(s,m),initial());}\n function evaluate(s,p){if(s.over)return s.winner===null?0:s.winner===p?100000:-100000;let score=0;for(let i=0;i\u003c64;i++){const v=s.board[i];if(!v)continue;const who=side(v),r=Math.floor(i/8),c=i%8;score+=(who===p?1:-1)*((v>2?175:100)+(v\u003c=2?(who===1?7-r:r)*5:0)+(c>1&&c\u003c6&&r>1&&r\u003c6?8:0));}return score;}\n function choose(s,level='club'){\n  const options=legal(s);if(!options.length)return null;const p=s.current,max=level==='quick'?1:level==='strong'?6:4;\n  let nodes=0;const limit=level==='strong'?26000:9000;\n  function search(position,depth,a,b){if(position.over||depth\u003c=0||++nodes>limit)return evaluate(position,p);const moves=legal(position),maximize=position.current===p;let best=maximize?-Infinity:Infinity;for(const move of moves){const n=apply(position,move),v=search(n,depth-(n.current!==position.current?1:0),a,b);best=maximize?Math.max(best,v):Math.min(best,v);if(maximize)a=Math.max(a,best);else b=Math.min(b,best);if(a>=b||nodes>limit)break;}return best;}\n  let best=options[0],value=-Infinity;\n  for(const move of options){const n=apply(s,move),v=search(n,max-(n.current!==s.current?1:0),-Infinity,Infinity);if(v>value){value=v;best=move;}}\n  return {from:best.from,to:best.to};\n }\n return {initial,legal,apply,replay,choose,side};\n})();\nconst MitchellTicTacToe = (()=>{\n const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];\n const initial=()=>({board:Array(9).fill(0),current:1,over:false,winner:null,winning:[]});\n function legal(s){return s.over?[]:s.board.flatMap((v,i)=>v?[]:[i]);}\n function apply(s,m){if(!Number.isInteger(m)||!legal(s).includes(m))throw Error('Illegal tic-tac-toe move');const next={...s,board:s.board.slice(),current:3-s.current};next.board[m]=s.current;const win=lines.find(l=>l.every(i=>next.board[i]===s.current));if(win){next.over=true;next.winner=s.current;next.winning=win.slice();}else if(next.board.every(Boolean))next.over=true;return next;}\n function replay(moves){if(!Array.isArray(moves)||moves.length>9)throw Error('Invalid move list');return moves.reduce((s,m)=>apply(s,m),initial());}\n function choose(s,level='club'){\n  const options=legal(s);if(!options.length)return null;\n  if(level==='quick')return options[Math.floor(Math.random()*options.length)];\n  const p=s.current;\n  function search(n,depth){if(n.over)return n.winner===null?0:n.winner===p?10-depth:depth-10;const values=legal(n).map(m=>search(apply(n,m),depth+1));return n.current===p?Math.max(...values):Math.min(...values);}\n  let best=options[0],score=-Infinity;\n  for(const move of options){const value=search(apply(s,move),0);if(value>score){score=value;best=move;}}return best;\n }\n return {initial,legal,apply,replay,choose};\n})();\nconst MitchellChineseCheckers=(()=>{\n const directions=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],all=new Map(),arms=[];\n const tag=(q,r)=>q+','+r;\n for(let q=-4;q\u003c=4;q++)for(let r=-4;r\u003c=4;r++)if(Math.abs(q+r)\u003c=4)all.set(tag(q,r),{q,r});\n const top=[];for(let k=1;k\u003c=4;k++)for(let q=k;q\u003c=4;q++)top.push({q,r:-4-k});\n for(let arm=0;arm\u003c6;arm++){const triangle=top.map(p=>({...p}));for(const p of triangle){for(let turn=0;turn\u003carm;turn++){const q=p.q;p.q=-p.r;p.r=q+p.r;}all.set(tag(p.q,p.r),p);}arms.push(triangle);}\n const coords=[...all.values()].sort((a,b)=>a.r-b.r||a.q-b.q),index=new Map(coords.map((p,i)=>[tag(p.q,p.r),i]));\n const camps=arms.map(arm=>arm.map(p=>index.get(tag(p.q,p.r))));\n const homes={1:camps[3],2:camps[0]},goals={1:camps[0],2:camps[3]};\n const layout=coords.map((p,i)=>({index:i,q:p.q,r:p.r,x:50+(p.q+p.r/2)*Math.sqrt(3)*3.65,y:50+p.r*1.5*3.65,camp:camps.findIndex(a=>a.includes(i))}));\n function initial(){const board=Array(coords.length).fill(0);for(const i of homes[1])board[i]=1;for(const i of homes[2])board[i]=2;return {board,current:1,over:false,winner:null,forced:null};}\n function legal(s){\n  if(s.over)return[];const moves=[];\n  for(let from=0;from\u003cs.board.length;from++)if(s.board[from]===s.current){\n   const p=coords[from];\n   for(const [dq,dr]of directions){const to=index.get(tag(p.q+dq,p.r+dr));if(to!==undefined&&!s.board[to])moves.push({from,to,path:[to],hop:false,capture:null});}\n   const occupied=s.board.slice();occupied[from]=0;const seen=new Set([from]),queue=[{at:from,path:[]}];\n   for(let n=0;n\u003cqueue.length;n++){\n    const step=queue[n],a=coords[step.at];\n    for(const [dq,dr]of directions){const mid=index.get(tag(a.q+dq,a.r+dr)),to=index.get(tag(a.q+dq*2,a.r+dr*2));\n     if(mid!==undefined&&to!==undefined&&occupied[mid]&&!occupied[to]&&!seen.has(to)){seen.add(to);const path=[...step.path,to];moves.push({from,to,path,hop:true,capture:null});queue.push({at:to,path});}\n    }\n   }\n  }return moves;\n }\n function apply(s,requested){\n  if(!requested||!Number.isInteger(requested.from)||!Number.isInteger(requested.to))throw Error('Invalid Chinese checkers move');\n  const move=legal(s).find(m=>m.from===requested.from&&m.to===requested.to);if(!move)throw Error('Illegal Chinese checkers move');\n  return applyKnown(s,move);\n }\n function applyKnown(s,move){\n  const next={...s,board:s.board.slice(),current:3-s.current};next.board[move.from]=0;next.board[move.to]=s.current;\n  if(goals[s.current].every(i=>next.board[i]===s.current)){next.over=true;next.winner=s.current;}return next;\n }\n function replay(moves){if(!Array.isArray(moves)||moves.length>2000)throw Error('Invalid move list');return moves.reduce((s,m)=>apply(s,m),initial());}\n const distance=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs((a.q+a.r)-(b.q+b.r)));\n function value(s,p){if(s.over)return s.winner===p?100000:-100000;let score=0;for(let i=0;i\u003cs.board.length;i++)if(s.board[i]){const player=s.board[i],tip=coords[goals[player].find(i=>Math.abs(coords[i].r)===8)],d=distance(coords[i],tip);score+=(player===p?1:-1)*(-d*10+(goals[player].includes(i)?35:0));}return score;}\n function choose(s,level='club'){\n  const p=s.current,depth=level==='quick'?1:level==='strong'?3:2;let nodes=0;\n  function ordered(position){return legal(position).map(move=>({move,next:applyKnown(position,move)})).sort((a,b)=>value(b.next,position.current)-value(a.next,position.current)).slice(0,level==='strong'?10:7);}\n  function search(position,left){if(position.over||left===0||++nodes>900)return value(position,p);const scores=ordered(position).map(row=>search(row.next,left-1));return position.current===p?Math.max(...scores):Math.min(...scores);}\n  let best=null,score=-Infinity;\n  for(const {move,next}of ordered(s)){const v=search(next,depth-1);if(v>score){score=v;best={from:move.from,to:move.to};}}return best;\n }\n return {initial,legal,apply,replay,choose,layout,camps,homes,goals};\n})();\nif(typeof module!=='undefined')module.exports={Checkers:MitchellCheckers,TicTacToe:MitchellTicTacToe,Chinese:MitchellChineseCheckers};\n\nself.onmessage=e=>{try{const {variant,state,level}=e.data;const engine=variant===\"checkers\"?MitchellCheckers:variant===\"chinese\"?MitchellChineseCheckers:MitchellTicTacToe;self.postMessage({move:engine.choose(state,level)});}catch(error){self.postMessage({error:error.message});}};";</script><script>// Palette values and contrast rule follow Mitchell D Chess (MIT), reviewed at
+// facbdb1ab17ef9751fc2abbffc645955db6ddade, src/app/settings.js.
+const MitchellComfort=(()=>{
+ const boards=[['forest','Club green','#21694f','#1d6048'],['tournament','Tournament','#eeeed2','#769656'],['walnut','Walnut','#f0d9b5','#b58863'],['ocean','Ocean','#dee3e6','#8ca2ad'],['slate','Slate','#d7dbe1','#5f6d7c'],['coral','Coral','#f6e3d8','#d27d63'],['violet','Violet','#e7e0f0','#8a6fb0'],['midnight','Midnight','#9aa4b1','#3c4655'],['mint','Mint','#e6f2ea','#5aa77b'],['contrast','High contrast','#ffffff','#626b78'],['sand','Blue & sand','#fff3c4','#4f6e94']];
+ const pieces=[['classic','Classic','#fbfaf5','#262321'],['ivory','Ivory & ebony','#f2e6cc','#3b2b1f'],['ice','Ice & fire','#dcf0ff','#c2382a'],['metal','Gold & silver','#e8c35a','#9aa4ae'],['mint','Mint & plum','#c8f0da','#5b2d6e'],['sky','Sky & ink','#9fd2ff','#1f2c4d'],['contrast','High contrast','#ffffff','#000000']];
+ const valid=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+ function ink(hex){const n=parseInt(hex.slice(1),16),channels=[n>>16,(n>>8)&255,n&255].map(c=>{c/=255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4;});const l=.2126*channels[0]+.7152*channels[1]+.0722*channels[2]+.05;return l/.05>=1.05/l?'#000000':'#ffffff';}
+ function attach(storageKey,isOthello){
+  const $=id=>document.getElementById(id),root=document.documentElement;
+  const chosen=boards.find(b=>b[0]===$('boardTheme').value)||boards[0];
+  let state={preset:chosen[0],light:chosen[2],dark:chosen[3],first:isOthello?'#262321':'#ba4936',second:isOthello?'#fbfaf5':'#283337',piecePreset:'custom',lastmove:true,flipped:false};
+  try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved){for(const key of ['light','dark','first','second'])if(valid(saved[key]))state[key]=saved[key];if(boards.some(b=>b[0]===saved.preset)||saved.preset==='custom')state.preset=saved.preset;if(pieces.some(p=>p[0]===saved.piecePreset)||saved.piecePreset==='custom')state.piecePreset=saved.piecePreset;for(const key of ['lastmove','flipped'])if(typeof saved[key]==='boolean')state[key]=saved[key];}}catch(error){}
+  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(error){}};
+  function apply(){root.style.setProperty('--felt',state.dark);root.style.setProperty('--felt2',state.light);root.style.setProperty('--sq-light',state.light);root.style.setProperty('--piece0',state.first);root.style.setProperty('--piece1',state.second);root.style.setProperty('--piece0-line',ink(state.first));root.style.setProperty('--piece1-line',ink(state.second));root.dataset.lastmove=state.lastmove?'on':'off';root.dataset.flipped=String(state.flipped);for(const [id,key]of [['lightSquare','light'],['darkSquare','dark'],['firstPiece','first'],['secondPiece','second']])$(id).value=state[key];$('lastmove').checked=state.lastmove;$('flipBoard').checked=state.flipped;}
+  $('boardTheme').value=state.preset;$('pieceTheme').value=state.piecePreset;
+  $('boardTheme').addEventListener('change',()=>{state.preset=$('boardTheme').value;const preset=boards.find(b=>b[0]===state.preset);if(preset){state.light=preset[2];state.dark=preset[3];}apply();save();});
+  $('pieceTheme').addEventListener('change',()=>{state.piecePreset=$('pieceTheme').value;const preset=pieces.find(b=>b[0]===state.piecePreset);if(preset){state.first=isOthello?preset[3]:preset[2];state.second=isOthello?preset[2]:preset[3];}apply();save();});
+  for(const [id,key]of [['lightSquare','light'],['darkSquare','dark'],['firstPiece','first'],['secondPiece','second']])$(id).addEventListener('input',()=>{if(!valid($(id).value))return;state[key]=$(id).value;if(key==='light'||key==='dark'){state.preset='custom';$('boardTheme').value='custom';$('boardTheme').dispatchEvent(new Event('change'));}else{state.piecePreset='custom';$('pieceTheme').value='custom';}apply();save();});
+  for(const [id,key]of [['lastmove','lastmove'],['flipBoard','flipped']])$(id).addEventListener('change',()=>{state[key]=$(id).checked;apply();save();});
+  $('reset-colors').onclick=()=>{state={preset:'forest',light:boards[0][2],dark:boards[0][3],first:isOthello?'#262321':'#ba4936',second:isOthello?'#fbfaf5':'#283337',piecePreset:'custom',lastmove:true,flipped:false};$('boardTheme').value='forest';$('pieceTheme').value='custom';$('boardTheme').dispatchEvent(new Event('change'));apply();save();};
+  $('boardTheme').dispatchEvent(new Event('change'));apply();
+ }
+ return {boards,pieces,ink,attach};
+})();
+if(typeof module!=='undefined')module.exports=MitchellComfort;
+</script><script>// Adapted interaction pattern from Puzzle Parlour's ptr() and anchored jigsaw
+// pinch camera, MIT, 490ba918aa703a2a4c3ffe3c0ec4f1a139ba46b0. Lords and Domains
+// 345eb43616874726967c64d2b999594497bb4fec supplies the bounded zoom precedent.
+const MitchellStarGestures=(()=>{
+ const clamp=z=>Math.max(1,Math.min(3,z));
+ function anchor(frame,board,x,y){const r=frame.getBoundingClientRect(),style=getComputedStyle(frame),px=parseFloat(style.paddingLeft)||0,py=parseFloat(style.paddingTop)||0;return {x,y,u:(frame.scrollLeft+x-r.left-px)/board.offsetWidth,v:(frame.scrollTop+y-r.top-py)/board.offsetHeight};}
+ function zoomAt(frame,board,z,point,onZoom){
+  const r=frame.getBoundingClientRect();point??=anchor(frame,board,r.left+frame.clientWidth/2,r.top+frame.clientHeight/2);
+  onZoom(clamp(z));const style=getComputedStyle(frame),px=parseFloat(style.paddingLeft)||0,py=parseFloat(style.paddingTop)||0;
+  frame.scrollLeft=point.u*board.offsetWidth-(point.x-r.left)+px;
+  frame.scrollTop=point.v*board.offsetHeight-(point.y-r.top)+py;
+ }
+ function attach({frame,board,enabled,getZoom,onZoom,onTap,canGrab,onGrab,onDrop}){
+  frame.dataset.pointerGestures=window.PointerEvent?'on':'off';
+  if(!window.PointerEvent)return {cancel(){}};
+  const points=new Map();let start=null,pinch=null,ghost=null,origin=null;
+  const clearGhost=()=>{ghost?.remove();ghost=null;origin?.classList.remove('drag-origin');origin=null;};
+  function cancel(){clearGhost();for(const id of points.keys()){try{frame.releasePointerCapture(id);}catch(error){}}points.clear();start=null;pinch=null;frame.dataset.panning='false';}
+  function beginPinch(){clearGhost();if(start)start.moved=true;const [a,b]=[...points.values()];pinch={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom:getZoom(),anchor:anchor(frame,board,(a.x+b.x)/2,(a.y+b.y)/2)};}
+  frame.addEventListener('pointerdown',e=>{
+   if(!enabled()||(e.pointerType==='mouse'&&e.button!==0))return;
+   points.set(e.pointerId,{x:e.clientX,y:e.clientY});frame.setPointerCapture?.(e.pointerId);
+   if(points.size===1){const cell=e.target.closest('.cell');const index=cell?Number(cell.dataset.index):null;start={x:e.clientX,y:e.clientY,scrollX:frame.scrollLeft,scrollY:frame.scrollTop,index,grab:index!==null&&canGrab(index),moved:false};}
+   else if(points.size===2)beginPinch();
+  });
+  frame.addEventListener('pointermove',e=>{
+   if(!points.has(e.pointerId))return;e.preventDefault();points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(points.size>=2){if(!pinch)beginPinch();const [a,b]=[...points.values()],distance=Math.hypot(a.x-b.x,a.y-b.y);zoomAt(frame,board,pinch.zoom*distance/pinch.distance,{...pinch.anchor,x:(a.x+b.x)/2,y:(a.y+b.y)/2},onZoom);return;}
+   if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.hypot(dx,dy)>8)start.moved=true;if(!start.moved)return;
+   if(start.grab){
+    if(!ghost){const cell=board.querySelector('[data-index="'+start.index+'"]'),disc=cell?.querySelector('.disc');if(!disc)return;const r=disc.getBoundingClientRect();ghost=disc.cloneNode(true);ghost.classList.add('drag-marble');ghost.style.width=Math.max(28,r.width)+'px';ghost.style.height=Math.max(28,r.height)+'px';document.body.append(ghost);origin=cell;origin.classList.add('drag-origin');onGrab(start.index);}
+    ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+   }else{frame.dataset.panning='true';frame.scrollLeft=start.scrollX-dx;frame.scrollTop=start.scrollY-dy;}
+  },{passive:false});
+  function end(e){
+   if(!points.has(e.pointerId))return;const wasMulti=!!pinch,finished=start;
+   points.delete(e.pointerId);try{frame.releasePointerCapture(e.pointerId);}catch(error){}
+   if(points.size){const p=[...points.values()][0];start={x:p.x,y:p.y,scrollX:frame.scrollLeft,scrollY:frame.scrollTop,index:null,grab:false,moved:true};pinch=null;clearGhost();return;}
+   const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell');const destination=cell&&board.contains(cell)?Number(cell.dataset.index):null;
+   start=null;pinch=null;frame.dataset.panning='false';clearGhost();
+   if(e.type==='pointercancel'||wasMulti||!finished)return;
+   if(finished.moved){if(finished.grab&&destination!==null)onDrop(finished.index,destination);}
+   else if(finished.index!==null)onTap(finished.index);
+  }
+  frame.addEventListener('pointerup',end);frame.addEventListener('pointercancel',end);
+  frame.addEventListener('lostpointercapture',e=>{if(points.has(e.pointerId))end({pointerId:e.pointerId,type:'pointercancel',clientX:0,clientY:0});});
+  // Pointer gestures perform their own taps. Keyboard clicks (detail 0) keep
+  // the native button path; a pan/pinch must never synthesize a game move.
+  frame.addEventListener('click',e=>{if(enabled()&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}},true);
+  frame.addEventListener('wheel',e=>{if(!enabled()||!e.ctrlKey)return;e.preventDefault();zoomAt(frame,board,getZoom()*Math.exp(-e.deltaY*.004),anchor(frame,board,e.clientX,e.clientY),onZoom);},{passive:false});
+  return {cancel};
+ }
+ return {clamp,anchor,zoomAt,attach};
+})();
+if(typeof module!=='undefined')module.exports=MitchellStarGestures;
+</script><script>(()=>{
+ 'use strict';
+ const engines={checkers:MitchellCheckers,ttt:MitchellTicTacToe,chinese:MitchellChineseCheckers},$=id=>document.getElementById(id),KEY='mitchell-checkers-v1';
+ const defaults={mode:'cpu',cpuSeat:'2',strength:'club',boardTheme:'forest',theme:'auto',hints:true,coords:false,sound:false,motion:true};
+ let prefs={...defaults},variant='checkers',sessions={},library=[],moves=[],state=engines.checkers.initial(),active={mode:'cpu',cpuSeat:'2'},selected=null,hinted=null,busy=false,worker=null,timer=0,generation=0,focus=40,lastTarget=null,audio=null,storageWarning=false,zoom=1,gestures=null;
+ const E=()=>engines[variant],cpu=()=>active.mode==='cpu'?+active.cpuSeat:0,cpuTurn=()=>!state.over&&state.current===cpu(),who=p=>variant==='ttt'?(p===1?'X':'O'):(p===1?'Red':'Black'),tell=t=>{$('feedback').textContent=t;};
+ const coordinate=i=>variant==='ttt'?String(i+1):variant==='chinese'?'Hole '+(i+1):'abcdefgh'[i%8]+(Math.floor(i/8)+1);
+ function game(){return {format:'mitchell-checkers-v1',variant,moves:moves.map(m=>typeof m==='number'?m:{from:m.from,to:m.to}),mode:active.mode,cpuSeat:active.cpuSeat};}
+ function validate(raw){if(!raw||raw.format!=='mitchell-checkers-v1'||!['checkers','ttt','chinese'].includes(raw.variant)||!['hot','cpu'].includes(raw.mode)||!['1','2'].includes(raw.cpuSeat))throw Error('This is not a supported Mitchell D Checkers game.');engines[raw.variant].replay(raw.moves);return {format:raw.format,variant:raw.variant,moves:raw.moves.map(m=>typeof m==='number'?m:{from:m.from,to:m.to}),mode:raw.mode,cpuSeat:raw.cpuSeat};}
+ function persist(){sessions[variant]=game();try{localStorage.setItem(KEY,JSON.stringify({preferences:prefs,variant,sessions,library}));return true;}catch(error){if(!storageWarning){storageWarning=true;tell('Browser storage is unavailable or full. Export a game to keep it.');}return false;}}
+ function stop(){gestures?.cancel();generation++;clearTimeout(timer);worker?.terminate();worker=null;busy=false;}
+ function tone(){if(!prefs.sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=variant==='ttt'?550:340;g.gain.setValueAtTime(.04,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.09);o.start();o.stop(audio.currentTime+.1);}catch(error){}}
+ function rules(){
+  $('rules').replaceChildren();
+  const items=variant==='chinese'?['Two-player Chinese checkers: ten marbles each on a full 121-hole star. Red starts. Race into the opposite triangle.','Move one marble one step to an adjacent empty hole, or hop over a neighbouring marble into an empty hole beyond it.','A chain can hop in any of the six directions, over either side’s marbles. Nothing is captured.','Select a marble to see every legal endpoint. Choosing an endpoint performs a legal step or hop chain automatically; the hint shows the route length.','All six points are usable. There are no extra camp restrictions at this table. Fill all ten opposite-camp holes with your marbles to win.','Tap a marble and destination, or drag a marble onto a legal endpoint. Drag empty board to pan; pinch with two fingers to zoom. Use the zoom buttons for an alternative. The computer uses a distance-and-arrival heuristic with bounded lookahead, not a solved strategy.']:variant==='checkers'?['American 8×8 checkers. Red moves first. Select a piece, then a highlighted diagonal destination.','Men move and capture diagonally forward. Kings can move and capture forward or backward, one square at a time.','Captures are compulsory. If several captures are available, choose any; you must finish a multiple jump with that same piece.','A man becomes a king on the far row. Crowning ends that turn, even if the new king could jump again.','You win when your opponent has no legal move. At this table, threefold repetition or 40 moves each without a capture or a man move is an automatic draw.']:['X moves first. Place your mark in an empty square.','Three marks in a row, column or diagonal wins. A full board without a winning line is a draw.','Quick plays a random legal square. Club and Challenge search the full game tree; they cannot be beaten with correct play.'];
+  const list=document.createElement('ol');list.className='rules';for(const text of items){const li=document.createElement('li');li.textContent=text;list.append(li);}$('rules').append(list);
+ }
+ function sizeStar(){const wrap=$('board').parentElement;wrap.style.height=variant==='chinese'?wrap.clientWidth+'px':'';}
+ window.addEventListener('resize',sizeStar);
+ function render(){
+  document.documentElement.dataset.board=prefs.boardTheme;document.documentElement.dataset.ui=prefs.theme;document.documentElement.dataset.motion=prefs.motion?'on':'off';
+  $('title').textContent=variant==='checkers'?'Mitchell D Checkers':variant==='chinese'?'Chinese checkers':'Tic-tac-toe';$('subtitle').textContent=variant==='chinese'?'Across the star, one good hop at a time.':variant==='checkers'?'A familiar table. A fresh challenge. Find your next good move.':'A smaller board. The same good company. Three in a row.';
+  for(const kind of ['checkers','ttt','chinese'])$('choose-'+kind).setAttribute('aria-pressed',String(variant===kind));
+  const legal=E().legal(state),human=!state.over&&!busy&&!cpuTurn(),count=variant==='ttt'?9:variant==='chinese'?121:64;
+  const destinations=variant==='ttt'?legal:legal.filter(m=>m.from===selected).map(m=>m.to);
+  const capturedFocus=document.activeElement?.dataset?.index;
+  $('board').className='board '+variant;$('board').replaceChildren();$('board').parentElement.classList.toggle('star-table',variant==='chinese');$('star-zoom').hidden=variant!=='chinese';$('board').style.width=variant==='chinese'?(zoom*100)+'%':'';$('zoom-label').textContent=Math.round(zoom*100)+'%';$('zoom-out').disabled=zoom<=1;$('zoom-in').disabled=zoom>=3;sizeStar();
+  if(focus>=count)focus=0;
+  for(let i=0;i<count;i++){
+   const cell=document.createElement('button');cell.type='button';cell.className='cell';cell.dataset.index=i;cell.tabIndex=i===focus?0:-1;
+   const v=state.board[i],r=Math.floor(i/8),c=i%8;
+   if(variant==='chinese'){
+    const point=MitchellChineseCheckers.layout[i];cell.style.left=(point.x-2.7)+'%';cell.style.top=(point.y-2.7)+'%';if(point.camp>=0)cell.classList.add('camp'+point.camp);
+    if(v){const disc=document.createElement('span');disc.className='disc '+(v===1?'red':'black');cell.append(disc);}if(i===selected)cell.classList.add('selected');if(i===lastTarget)cell.classList.add('last');const possible=legal.find(m=>m.from===selected&&m.to===i);cell.setAttribute('aria-label',coordinate(i)+': '+(v?who(v)+' marble':'empty')+(possible?', '+(possible.hop?possible.path.length+' hop route':'one step'):''));
+   }else if(variant==='checkers'){
+    cell.classList.add((r+c)%2?'dark':'light');
+    if(v){const disc=document.createElement('span');disc.className='disc '+(E().side(v)===1?'red':'black')+(v>2?' king':'')+(prefs.motion&&i===lastTarget?' changed':'');cell.append(disc);}
+    if(i===selected)cell.classList.add('selected');
+    if(i===lastTarget)cell.classList.add('last');
+    cell.setAttribute('aria-label',coordinate(i)+': '+(v?who(E().side(v))+(v>2?' king':' man'):'empty')+(human&&destinations.includes(i)?', legal destination':''));
+   }else{cell.textContent=v?who(v):'';cell.setAttribute('aria-label','Square '+(i+1)+': '+(v?who(v):'empty'));if(state.winning.includes(i))cell.classList.add('winning');}
+   if(human&&prefs.hints&&destinations.includes(i))cell.classList.add('valid');
+   const hintTo=variant==='ttt'?hinted:hinted?.to;
+   if(human&&i===hintTo)cell.classList.add('valid','hinted');
+   if(prefs.coords&&(variant!=='checkers'||(r+c)%2)){const label=document.createElement('span');label.className='coordinate';label.textContent=coordinate(i);cell.append(label);}
+   cell.onclick=()=>{focus=i;click(i);};
+   cell.onkeydown=event=>{const cols=variant==='ttt'?3:8,delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols};if(event.key in delta){event.preventDefault();const sign=document.documentElement.dataset.flipped==='true'?-1:1;if(variant==='chinese'){const dir={ArrowLeft:[-sign,0],ArrowRight:[sign,0],ArrowUp:[0,-sign],ArrowDown:[0,sign]}[event.key],point=MitchellChineseCheckers.layout[i];const next=MitchellChineseCheckers.layout.filter(p=>(p.x-point.x)*dir[0]+(p.y-point.y)*dir[1]>.1).sort((a,b)=>{const cost=p=>Math.abs((p.x-point.x)*dir[1]-(p.y-point.y)*dir[0])*5+Math.hypot(p.x-point.x,p.y-point.y);return cost(a)-cost(b);})[0];if(next)focus=next.index;}else focus=(i+delta[event.key]*sign+count)%count;cell.tabIndex=-1;const next=$('board').querySelector('[data-index="'+focus+'"]');next.tabIndex=0;next.focus();}};
+   $('board').append(cell);
+  }
+  lastTarget=null;
+  if(capturedFocus!==undefined)$('board').querySelector('[data-index="'+focus+'"]')?.focus({preventScroll:true});
+  for(let i=0;i<2;i++){
+   $('name'+i).textContent=who(i+1);$('who'+i).textContent=active.mode==='hot'?'Player '+(i+1):cpu()===i+1?'Computer':'You';
+   $('score'+i).textContent=variant==='chinese'?MitchellChineseCheckers.goals[i+1].filter(square=>state.board[square]===i+1).length+'/10':state.board.filter(v=>variant==='ttt'?v===i+1:MitchellCheckers.side(v)===i+1).length;
+   $('panel'+i).classList.toggle('active',!state.over&&state.current===i+1);
+   $('mini'+i).className='disc '+(i?'black':'red');$('mini'+i).textContent=variant==='ttt'?who(i+1):'';
+  }
+  $('status').textContent=state.over?(state.winner?who(state.winner)+' wins!':'A drawn game'):who(state.current)+(busy?' is thinking…':' to move');
+  $('detail').textContent=state.over?(state.drawReason||'Save this game or start another.'):busy?'Local computer search; the page stays available.':variant==='chinese'?'Select a marble, then a reachable endpoint. Your score shows arrivals.':variant==='checkers'?(state.forced!==null?'Continue the jump with the selected piece.':legal.some(m=>m.capture!==null)?'A capture is available and must be taken.':selected!==null?'Choose a highlighted destination.':'Select a piece, then its diagonal destination.'):'Choose an empty square.';
+  $('move-count').textContent=(variant==='checkers'?'Step ':'Move ')+(moves.length+1);$('undo').disabled=!moves.length;$('hint').disabled=!human;
+  $('level-note').textContent=variant==='chinese'?'Local race heuristic: Quick one ply, Club two, Challenge three; bounded candidate search.':variant==='ttt'?(prefs.strength==='quick'?'Quick plays a random legal square.':'Full-tree search: perfect play draws.'):({quick:'Quick looks one turn ahead.',club:'Club looks four turns ahead, within a node limit.',strong:'Challenge looks six turns ahead, within a node limit.'}[prefs.strength]);
+  $('history').replaceChildren();moves.forEach((m,i)=>{const n=document.createElement('span');n.className='move';n.textContent=(i+1)+'. '+(typeof m==='number'?coordinate(m):coordinate(m.from)+'–'+coordinate(m.to));$('history').append(n);});
+ }
+ function click(i){
+  if(state.over||busy||cpuTurn())return;
+  if(variant==='ttt'){if(E().legal(state).includes(i))play(i);return;}
+  const legal=E().legal(state),target=legal.find(m=>m.from===selected&&m.to===i);
+  if(target){play({from:target.from,to:target.to});return;}
+  if(legal.some(m=>m.from===i)){selected=i;hinted=null;render();}
+  else tell(state.forced!==null?'Finish the capture with the same piece.':'Choose a piece with a legal move. Captures take priority.');
+ }
+ function play(move){
+  const limit=variant==='ttt'?9:variant==='chinese'?2000:1000;if(moves.length>=limit){tell('This game has reached its recorded-move limit. Export it or start another.');render();return;}
+  state=E().apply(state,move);moves.push(typeof move==='number'?move:{from:move.from,to:move.to});selected=variant==='checkers'?state.forced:null;hinted=null;lastTarget=typeof move==='number'?move:move.to;tone();persist();render();queue();
+ }
+ function queue(){
+  if(!cpuTurn())return;busy=true;render();const id=++generation;
+  timer=setTimeout(()=>{
+   if(id!==generation)return;
+   const fallback=()=>{if(id!==generation)return;worker?.terminate();worker=null;busy=false;tell('Background search is unavailable; this turn uses Quick.');play(E().choose(state,'quick'));};
+   try{const url=URL.createObjectURL(new Blob([MITCHELL_WORKER_SOURCE],{type:'text/javascript'}));try{worker=new Worker(url);}finally{URL.revokeObjectURL(url);}worker.onmessage=event=>{if(id!==generation)return;if(event.data.error){fallback();return;}const move=event.data.move,legal=E().legal(state),valid=variant==='ttt'?legal.includes(move):legal.some(m=>m.from===move?.from&&m.to===move?.to);worker.terminate();worker=null;busy=false;if(valid)play(move);else{tell('Computer move was refused. No move was applied.');render();}};worker.onerror=event=>{event.preventDefault();fallback();};worker.postMessage({variant,state,level:prefs.strength});}catch(error){fallback();}
+  },180);
+ }
+ function load(raw){const valid=validate(raw);stop();variant=valid.variant;moves=valid.moves;active={mode:valid.mode,cpuSeat:valid.cpuSeat};state=E().replay(moves);selected=variant==='checkers'?state.forced:null;hinted=null;focus=variant==='ttt'?0:40;$('mode').value=active.mode;$('cpuSeat').value=active.cpuSeat;rules();persist();render();queue();}
+ function switchGame(kind){if(kind===variant)return;sessions[variant]=game();const next=sessions[kind]||{format:'mitchell-checkers-v1',variant:kind,moves:[],mode:prefs.mode,cpuSeat:prefs.cpuSeat};load(next);tell('Switched games. Your other game is kept on this browser.');}
+ function libraryView(){$('library').replaceChildren();for(const item of library){const li=document.createElement('li'),text=document.createElement('span'),buttons=document.createElement('span'),open=document.createElement('button'),remove=document.createElement('button');li.className='library-item';text.textContent=item.name+' · '+(item.game.variant==='ttt'?'Tic-tac-toe':item.game.variant==='chinese'?'Chinese checkers':'Checkers');open.textContent='Open';open.setAttribute('aria-label','Open '+item.name);open.onclick=()=>{if(moves.length&&!confirm('Replace the current game with '+item.name+'?'))return;load(item.game);tell('Opened '+item.name);};remove.textContent='Delete';remove.setAttribute('aria-label','Delete '+item.name);remove.onclick=()=>{if(!confirm('Delete saved game '+item.name+'?'))return;library=library.filter(g=>g.id!==item.id);persist();libraryView();};buttons.append(open,remove);li.append(text,buttons);$('library').append(li);}}
+ try{
+  const raw=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(raw){for(const k of Object.keys(defaults)){const n=$(k);if(typeof defaults[k]==='boolean'){if(typeof raw.preferences?.[k]==='boolean')prefs[k]=raw.preferences[k];}else if([...n.options].some(o=>o.value===raw.preferences?.[k]))prefs[k]=raw.preferences[k];}
+   for(const kind of ['checkers','ttt','chinese'])if(raw.sessions?.[kind]){try{const valid=validate(raw.sessions[kind]);if(valid.variant===kind)sessions[kind]=valid;}catch(error){tell('One saved game could not be restored.');}}
+   library=(Array.isArray(raw.library)?raw.library:[]).slice(0,20).filter(item=>{try{return typeof item.name==='string'&&item.name.length<=50&&typeof item.id==='string'&&!!validate(item.game);}catch(error){return false;}});if(['checkers','ttt','chinese'].includes(raw.variant))variant=raw.variant;
+  }
+ }catch(error){tell('Saved data could not be read. A new game is ready.');}
+ for(const key of Object.keys(defaults)){const n=$(key);if(typeof defaults[key]==='boolean')n.checked=prefs[key];else n.value=prefs[key];n.onchange=()=>{prefs[key]=n.type==='checkbox'?n.checked:n.value;if(key==='mode'||key==='cpuSeat'){tell('Start a new game to apply the mode or seat change.');persist();return;}if(key==='strength'&&busy)tell('The new level applies on the next computer turn.');persist();render();};}
+ $('choose-checkers').onclick=()=>switchGame('checkers');$('choose-ttt').onclick=()=>switchGame('ttt');$('choose-chinese').onclick=()=>switchGame('chinese');$('zoom-in').onclick=()=>changeZoom(zoom+.5);$('zoom-out').onclick=()=>changeZoom(zoom-.5);
+ $('new').onclick=()=>{if(moves.length&&!state.over&&!confirm('Replace the current game? Save a named copy first to keep it.'))return;load({format:'mitchell-checkers-v1',variant,moves:[],mode:$('mode').value,cpuSeat:$('cpuSeat').value});tell('New game. '+who(1)+' plays first.');};
+ $('undo').onclick=()=>{stop();do{if(!moves.length)break;const mover=E().replay(moves.slice(0,-1)).current;moves.pop();if(active.mode==='hot'||mover!==cpu()){if(variant==='checkers'&&E().replay(moves).forced!==null)continue;break;}}while(moves.length);state=E().replay(moves);selected=variant==='checkers'?state.forced:null;hinted=null;persist();render();tell('Turn undone.');queue();};
+ $('hint').onclick=()=>{if(busy||cpuTurn()||state.over)return;if(variant==='chinese'){hinted=E().choose(state,'quick');selected=hinted.from;const route=E().legal(state).find(m=>m.from===hinted.from&&m.to===hinted.to);tell('Try '+coordinate(hinted.from)+' to '+coordinate(hinted.to)+' · '+(route.hop?route.path.length+' hop'+(route.path.length===1?'':'s'):'one step')+'.');}else if(variant==='checkers'){const legal=E().legal(state);hinted=legal.find(m=>m.capture!==null)||legal[0];selected=hinted.from;tell('Try '+coordinate(hinted.from)+' to '+coordinate(hinted.to)+(hinted.capture!==null?' and take the capture.':'. This is a legal suggestion, not deep analysis.'));}else{hinted=E().choose(state,'club');tell('Try square '+(hinted+1)+'. The hint checks the remaining game tree.');}render();};
+ $('save').onclick=()=>{if(library.length>=20){tell('Your library has 20 games. Export or delete a copy before adding another.');return;}const item={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),name:$('save-name').value.trim()||'Game '+(library.length+1),game:game()};library.push(item);if(!persist()){library.pop();return;}libraryView();tell('Saved '+item.name+' in this browser.');};
+ $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(game(),null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='mitchell-'+variant+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ $('import').onchange=async event=>{const file=event.target.files[0];event.target.value='';if(!file)return;if(file.size>100000){tell('That game file is too large.');return;}try{const valid=validate(JSON.parse(await file.text()));if(moves.length&&!confirm('Replace the current game with this imported game?'))return;load(valid);tell('Imported and checked every move.');}catch(error){tell('Import refused: '+error.message);}};
+ function setZoom(z){zoom=MitchellStarGestures.clamp(z);$('board').style.width=(zoom*100)+'%';$('zoom-label').textContent=Math.round(zoom*100)+'%';$('zoom-out').disabled=zoom<=1;$('zoom-in').disabled=zoom>=3;}
+ function changeZoom(z){MitchellStarGestures.zoomAt($('board').parentElement,$('board'),z,null,setZoom);}
+ libraryView();load(sessions[variant]||{format:'mitchell-checkers-v1',variant,moves:[],mode:prefs.mode,cpuSeat:prefs.cpuSeat});MitchellComfort.attach(KEY+'-colors',false);
+ gestures=MitchellStarGestures.attach({frame:$('board').parentElement,board:$('board'),enabled:()=>variant==='chinese',getZoom:()=>zoom,onZoom:setZoom,onTap:i=>{focus=i;click(i);},canGrab:i=>!busy&&!state.over&&!cpuTurn()&&state.board[i]===state.current&&E().legal(state).some(m=>m.from===i),onGrab:i=>{selected=i;hinted=null;focus=i;render();},onDrop:(from,to)=>{if(busy||state.over||cpuTurn())return;const move=E().legal(state).find(m=>m.from===from&&m.to===to);if(move)play({from,to});else tell('That is not a legal endpoint. No marble was moved.');}});
+})();
+</script></body></html>

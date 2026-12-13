@@ -1,0 +1,19 @@
+{
+  "Lords and Domains": {
+    "revision": "345eb43616874726967c64d2b999594497bb4fec",
+    "url": "https://github.com/mitchell-d00/Lords-and-Domains/blob/345eb43616874726967c64d2b999594497bb4fec/index.html",
+    "observed": "Bounded camera zoom and explicit zoom/rotation controls. No explicit pinch handler was found in the reviewed source.",
+    "adapted": "Bounded board zoom with separate accessible controls."
+  },
+  "Puzzle Parlour": {
+    "revision": "490ba918aa703a2a4c3ffe3c0ec4f1a139ba46b0",
+    "url": "https://github.com/mitchell-d00/Puzzle-Parlour/blob/490ba918aa703a2a4c3ffe3c0ec4f1a139ba46b0/index.html",
+    "observed": "Shared ptr helper tracks pointer IDs with an 8px drag threshold; jigsaw/workshop anchor pinch zoom between fingers and distinguish pan/grab/tap.",
+    "adapted": "A DOM-board implementation with legal marble drop validation, cancellable ghost, stable pinch anchor, pointer cancellation and no accidental move after gestures."
+  },
+  "Mitchell D Chess": {
+    "revision": "facbdb1ab17ef9751fc2abbffc645955db6ddade",
+    "url": "https://github.com/mitchell-d00/Mitchell-D-Chess-/blob/facbdb1ab17ef9751fc2abbffc645955db6ddade/src/app/settings.js",
+    "adapted": "All ten board palettes, seven piece palettes and the black/white outline contrast rule."
+  }
+}

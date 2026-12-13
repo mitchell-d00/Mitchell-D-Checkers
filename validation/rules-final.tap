@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: checkers begins with twelve pieces each and seven red moves
+ok 1 - checkers begins with twelve pieces each and seven red moves
+  ---
+  duration_ms: 6.979517
+  type: 'test'
+  ...
+# Subtest: a capture anywhere makes quiet moves illegal
+ok 2 - a capture anywhere makes quiet moves illegal
+  ---
+  duration_ms: 1.725189
+  type: 'test'
+  ...
+# Subtest: multiple capture locks the same piece until the turn completes
+ok 3 - multiple capture locks the same piece until the turn completes
+  ---
+  duration_ms: 0.36783
+  type: 'test'
+  ...
+# Subtest: crowning ends the turn rather than permitting an immediate backward jump
+ok 4 - crowning ends the turn rather than permitting an immediate backward jump
+  ---
+  duration_ms: 0.370624
+  type: 'test'
+  ...
+# Subtest: men cannot jump backward; kings can capture in both directions
+ok 5 - men cannot jump backward; kings can capture in both directions
+  ---
+  duration_ms: 0.566417
+  type: 'test'
+  ...
+# Subtest: capturing the last opponent and blocking all moves are wins
+ok 6 - capturing the last opponent and blocking all moves are wins
+  ---
+  duration_ms: 0.473357
+  type: 'test'
+  ...
+# Subtest: club draw rules detect eighty quiet plies and threefold positions
+ok 7 - club draw rules detect eighty quiet plies and threefold positions
+  ---
+  duration_ms: 1.379162
+  type: 'test'
+  ...
+# Subtest: saved moves reject impossible, malformed and overlong games
+ok 8 - saved moves reject impossible, malformed and overlong games
+  ---
+  duration_ms: 1.027336
+  type: 'test'
+  ...
+# Subtest: seeded complete checkers playouts keep captures compulsory and conserve material
+ok 9 - seeded complete checkers playouts keep captures compulsory and conserve material
+  ---
+  duration_ms: 15392.744301
+  type: 'test'
+  ...
+# Subtest: checkers computer levels always choose a legal move
+ok 10 - checkers computer levels always choose a legal move
+  ---
+  duration_ms: 61.728817
+  type: 'test'
+  ...
+# Subtest: tic-tac-toe has eight winning lines, honest draws and no postgame moves
+ok 11 - tic-tac-toe has eight winning lines, honest draws and no postgame moves
+  ---
+  duration_ms: 0.621669
+  type: 'test'
+  ...
+# Subtest: full-tree tic-tac-toe cannot lose as either side against any human continuation
+ok 12 - full-tree tic-tac-toe cannot lose as either side against any human continuation
+  ---
+  duration_ms: 565.918792
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16051.994773

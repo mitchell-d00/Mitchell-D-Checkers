@@ -1,0 +1,525 @@
+{
+  "kind": "checkers",
+  "input": "Chromium touch emulation, not physical hardware",
+  "checks": [
+    {
+      "name": "touch selects a checker and moves it",
+      "pass": true
+    },
+    {
+      "name": "touch undo restores checkers",
+      "pass": true
+    },
+    {
+      "name": "touch tic-tac-toe completes a winning line",
+      "pass": true
+    },
+    {
+      "name": "touch opens the full Chinese-checkers star",
+      "pass": true
+    },
+    {
+      "name": "a touch grab and legal drop moves one marble",
+      "pass": true
+    },
+    {
+      "name": "cancelling a grabbed marble does not play it",
+      "pass": false
+    }
+  ],
+  "errors": [],
+  "after_cancel": {
+    "moves": 1,
+    "ghosts": 0,
+    "status": "Black to move",
+    "trace": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 2,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 2,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "SPAN",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "SPAN",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 3,
+        "target": "SPAN",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 3,
+        "target": "SPAN",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "33",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "33",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 4,
+        "target": "33",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 4,
+        "target": "33",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": "undo",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": "undo",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 5,
+        "target": "undo",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 5,
+        "target": "undo",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": "choose-ttt",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": "choose-ttt",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 6,
+        "target": "choose-ttt",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 6,
+        "target": "choose-ttt",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 7,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 7,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": "0",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": "0",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 8,
+        "target": "0",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 8,
+        "target": "0",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 9,
+        "target": "3",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 9,
+        "target": "3",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 9,
+        "target": "3",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 9,
+        "target": "3",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 10,
+        "target": "1",
+        "moves": 2,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 10,
+        "target": "1",
+        "moves": 2,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 10,
+        "target": "1",
+        "moves": 2,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 10,
+        "target": "1",
+        "moves": 2,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 11,
+        "target": "4",
+        "moves": 3,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 11,
+        "target": "4",
+        "moves": 3,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 11,
+        "target": "4",
+        "moves": 3,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 11,
+        "target": "4",
+        "moves": 3,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 12,
+        "target": "2",
+        "moves": 4,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 12,
+        "target": "2",
+        "moves": 4,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 12,
+        "target": "2",
+        "moves": 4,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 12,
+        "target": "2",
+        "moves": 4,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 13,
+        "target": "choose-chinese",
+        "moves": 5,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 13,
+        "target": "choose-chinese",
+        "moves": 5,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 13,
+        "target": "choose-chinese",
+        "moves": 5,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 13,
+        "target": "choose-chinese",
+        "moves": 5,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 14,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 14,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 14,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 14,
+        "target": "new",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 15,
+        "target": "hint",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 15,
+        "target": "hint",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 15,
+        "target": "hint",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 15,
+        "target": "hint",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 16,
+        "target": "SPAN",
+        "moves": 0,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 16,
+        "target": "DIV",
+        "moves": 0,
+        "ghosts": 1
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 16,
+        "target": "DIV",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 17,
+        "target": "new",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 17,
+        "target": "new",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 17,
+        "target": "new",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 18,
+        "target": "hint",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerup",
+        "id": 18,
+        "target": "hint",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 18,
+        "target": "hint",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "click",
+        "id": 18,
+        "target": "hint",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointerdown",
+        "id": 19,
+        "target": "SPAN",
+        "moves": 1,
+        "ghosts": 0
+      },
+      {
+        "type": "pointercancel",
+        "id": 19,
+        "target": "DIV",
+        "moves": 1,
+        "ghosts": 1
+      },
+      {
+        "type": "lostpointercapture",
+        "id": 19,
+        "target": "DIV",
+        "moves": 1,
+        "ghosts": 0
+      }
+    ]
+  },
+  "exception": "cancelling a grabbed marble does not play it",
+  "passed": 5,
+  "total": 6,
+  "complete": false
+}

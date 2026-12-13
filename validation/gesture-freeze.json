@@ -1,0 +1,84 @@
+{
+  "tested_application_source": "31c68ea13a6244870cf318ceee0c3a42c4741481",
+  "files": {
+    "index.html": "56f358102981cd5efe6b7a80b746e3d98c39831371637d3df8b453264f4eecd2",
+    "src/app.js": "7653ac277de493a8c115e263e47a0535cfbdfe8a3b2bc5c8694694a4ad8d722c",
+    "src/comfort.js": "8067e0395eb33ad3da31756bc153b344360f8762c3b6413a2f7b4feb812837f0",
+    "src/engine.js": "d9e3558915fd3909663529ce71d375c0f6c09b7da2cf2380e8259356bfa55940",
+    "src/index.template.html": "a3d3110254e50a8bb7262970a9ff57a6ac9c7c9d197c9e957fb90ffe3a3d17a5",
+    "src/star-gestures.js": "de68774cd4e24dc6bdd82321d82803de8ac147bba086999ac7d8080302f04052",
+    "src/style.css": "084d1d1c148fbdffa98715b82247c2459ee685718e71da4b15cd522ae11cf40f"
+  },
+  "touch_result": {
+    "kind": "checkers",
+    "input": "Chromium touch emulation, not physical hardware",
+    "checks": [
+      {
+        "name": "touch selects a checker and moves it",
+        "pass": true
+      },
+      {
+        "name": "touch undo restores checkers",
+        "pass": true
+      },
+      {
+        "name": "touch tic-tac-toe completes a winning line",
+        "pass": true
+      },
+      {
+        "name": "touch opens the full Chinese-checkers star",
+        "pass": true
+      },
+      {
+        "name": "a touch grab and legal drop moves one marble",
+        "pass": true
+      },
+      {
+        "name": "cancelling a grabbed marble does not play it",
+        "pass": true
+      },
+      {
+        "name": "two-finger pinch enlarges the board",
+        "pass": true
+      },
+      {
+        "name": "pinch keeps the world point anchored between fingers",
+        "pass": true
+      },
+      {
+        "name": "pinching never plays a move",
+        "pass": true
+      },
+      {
+        "name": "one-finger empty-board drag pans the viewport",
+        "pass": true
+      },
+      {
+        "name": "panning never becomes an accidental move",
+        "pass": true
+      },
+      {
+        "name": "zoom buttons still return the board to fit",
+        "pass": true
+      },
+      {
+        "name": "normal taps still work after pinch and drag",
+        "pass": true
+      },
+      {
+        "name": "touch input produced no application errors",
+        "pass": true
+      }
+    ],
+    "errors": [],
+    "passed": 14,
+    "total": 14,
+    "complete": true
+  },
+  "browser_result": {
+    "passed": 136,
+    "total": 136
+  },
+  "first_touch_failure": "validation/touch-first/summary.json",
+  "diagnostic": "validation/touch-diagnostic/summary.json"
+}
