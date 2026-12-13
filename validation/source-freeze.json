@@ -1,0 +1,21 @@
+{
+  "tested_source_commit": "7b2374e726c0ec984961a84bff092cc98e6cebe3",
+  "application_sha256": "f8330d29872a036471f4d479abe876df64adc025a9ebd3663040861033485f31",
+  "files": {
+    "src/app.js": "5274aef2daa014cc0b6428ab3c5636d73e3822ad0f9b0ecb45986a43785bb25a",
+    "src/comfort.js": "8067e0395eb33ad3da31756bc153b344360f8762c3b6413a2f7b4feb812837f0",
+    "src/engine.js": "d9e3558915fd3909663529ce71d375c0f6c09b7da2cf2380e8259356bfa55940",
+    "src/index.template.html": "53c628f0c170b325d38e74779ac9aef0ccd8b7019fbe65cc781463666d2c6269",
+    "src/style.css": "b007e4ec4935e4aa91c884cb9a8ae5cb2e61d61726ee0be3123032fc7db6a702",
+    "index.html": "f8330d29872a036471f4d479abe876df64adc025a9ebd3663040861033485f31"
+  },
+  "browser_passed": 136,
+  "browser_total": 136,
+  "viewports": [
+    320,
+    390,
+    768,
+    1280
+  ],
+  "scope": "Chromium via local HTTP with offline gameplay; direct file URLs blocked by managed browser policy; actual iPad/Safari not run."
+}
