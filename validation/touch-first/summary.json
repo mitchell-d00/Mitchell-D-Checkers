@@ -1,0 +1,35 @@
+{
+  "kind": "checkers",
+  "input": "Chromium touch emulation, not physical hardware",
+  "checks": [
+    {
+      "name": "touch selects a checker and moves it",
+      "pass": true
+    },
+    {
+      "name": "touch undo restores checkers",
+      "pass": true
+    },
+    {
+      "name": "touch tic-tac-toe completes a winning line",
+      "pass": true
+    },
+    {
+      "name": "touch opens the full Chinese-checkers star",
+      "pass": true
+    },
+    {
+      "name": "a touch grab and legal drop moves one marble",
+      "pass": true
+    },
+    {
+      "name": "cancelling a grabbed marble does not play it",
+      "pass": false
+    }
+  ],
+  "errors": [],
+  "exception": "cancelling a grabbed marble does not play it",
+  "passed": 5,
+  "total": 6,
+  "complete": false
+}

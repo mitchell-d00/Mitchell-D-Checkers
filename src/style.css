@@ -27,3 +27,10 @@ input[type=color]{min-height:44px;width:100%;border:1px solid var(--line);border
 @media(max-width:520px){.board-wrap.star-table{height:86vw;}.board.chinese .cell.selected{outline-width:2px;}}
 
 .coordinate{background:#10261dbb;color:#fff;border-radius:2px;padding:0 2px;}
+
+.board-wrap.star-table{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
+.star-table[data-panning=true],.star-table[data-panning=true] .cell{cursor:grabbing;}
+.star-table .cell{touch-action:none;}
+.drag-marble{position:fixed;z-index:1000;pointer-events:none;margin:0;transform:translate(-50%,-70%);opacity:.95;box-shadow:0 6px 15px #0006;}
+.drag-origin .disc{opacity:.35;}
+.star-table[data-pointer-gestures=off],.star-table[data-pointer-gestures=off] .cell{touch-action:pan-x pan-y;}
