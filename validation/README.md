@@ -91,3 +91,12 @@ rules/build, browser and touch jobs passed on the candidate and merged main.
 The Pages creation API returned HTTP 403 (`Resource not accessible by integration`);
 the site was not configured at this closeout. This is a hosting permission
 limit, not a successful deployment. See README for the remaining settings step.
+
+### Published successor check · 13 December 2026
+
+Pages activation is complete. The public root returned HTTP 200 and matched
+the tested 68,581-byte HTML, SHA-256
+`56f358102981cd5efe6b7a80b746e3d98c39831371637d3df8b453264f4eecd2`.
+The new replay again passed 21 native groups, 136 browser assertions and
+14 touch-emulation checks. See [publication record](publication-20261213/SCOPE.md).
+The earlier activation failure remains historical, rather than the current state.

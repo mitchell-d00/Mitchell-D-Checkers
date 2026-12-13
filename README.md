@@ -3,10 +3,7 @@
 Three games at one offline-capable table: **Checkers**, **Tic-tac-toe**, and
 **Chinese checkers**. Play a friend on the same screen or a local computer.
 
-**Browser publication pending:** the game is merged, but GitHub Pages must be
-enabled for `main` at `/` in [repository Pages settings](https://github.com/mitchell-d00/Mitchell-D-Checkers/settings/pages).
-The prepared address is https://mitchell-d00.github.io/Mitchell-D-Checkers/.
-Download `index.html` for the portable build.
+**[Play Checkers, Tic-tac-toe and Chinese checkers in your browser](https://mitchell-d00.github.io/Mitchell-D-Checkers/)**
 · [Source](https://github.com/mitchell-d00/Mitchell-D-Checkers)
 
 ## Choose a room

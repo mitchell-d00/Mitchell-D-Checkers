@@ -1,0 +1,29 @@
+✔ the complete star has 121 unique holes and six ten-hole camps (4.655406ms)
+✔ an isolated center marble can step in all six directions (0.531715ms)
+✔ hop chains can cross either side without capturing or switching marbles (0.459167ms)
+✔ every returned hop route stays empty at landings and has an occupied midpoint (27.091786ms)
+✔ arrival wins only after all ten destination holes belong to the mover (0.823522ms)
+✔ all three Chinese-checkers computer settings choose legal endpoints (33.966243ms)
+✔ saved Chinese-checkers games reject occupied, impossible and malformed moves (0.670132ms)
+✔ Chess palettes include its ten exact board pairs and seven piece sets (2.515364ms)
+✔ every piece palette receives a high-contrast black or white outline (0.802461ms)
+✔ checkers begins with twelve pieces each and seven red moves (4.236639ms)
+✔ a capture anywhere makes quiet moves illegal (1.828015ms)
+✔ multiple capture locks the same piece until the turn completes (0.549963ms)
+✔ crowning ends the turn rather than permitting an immediate backward jump (3.684213ms)
+✔ men cannot jump backward; kings can capture in both directions (0.297165ms)
+✔ capturing the last opponent and blocking all moves are wins (0.246989ms)
+✔ club draw rules detect eighty quiet plies and threefold positions (0.504745ms)
+✔ saved moves reject impossible, malformed and overlong games (0.600889ms)
+✔ seeded complete checkers playouts keep captures compulsory and conserve material (14140.554094ms)
+✔ checkers computer levels always choose a legal move (87.314672ms)
+✔ tic-tac-toe has eight winning lines, honest draws and no postgame moves (0.627449ms)
+✔ full-tree tic-tac-toe cannot lose as either side against any human continuation (601.537949ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14964.079183
